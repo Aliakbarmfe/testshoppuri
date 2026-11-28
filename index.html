@@ -8,8 +8,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Vazirmatn Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Vazirmatn Font -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
 
     <script>
         tailwind.config = {
@@ -20,12 +20,12 @@
                     },
                     colors: {
                         brand: {
-                            purple: '#7c3aed',
+                            purple: '#3b82f6',
                             dark: '#0f172a',
                             card: '#1e293b',
-                            accent: '#06b6d4',
-                            gold: '#fbbf24',
-                            magenta: '#ec4899'
+                            accent: '#38bdf8',
+                            gold: '#10b981',
+                            magenta: '#38bdf8'
                         }
                     }
                 }
@@ -33,9 +33,13 @@
         }
     </script>
     <style>
+        * {
+            box-sizing: border-box;
+        }
         body {
             font-family: 'Vazirmatn', sans-serif;
-            color: #f1f5f9;
+            color: #f8fafc;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -51,18 +55,28 @@
             }
         }
         .neon-border {
-            box-shadow: 0 0 15px rgba(124, 58, 237, 0.4);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
             transform: translateZ(0);
         }
         .neon-border:hover {
-            box-shadow: 0 0 25px rgba(236, 72, 153, 0.7);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+            border-color: rgba(56, 189, 248, 0.45) !important;
         }
         .glass-card {
-            background: rgba(30, 41, 59, 0.75);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             transform: translateZ(0);
+        }
+        .surface-panel {
+            background: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+        .surface-inset {
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
         .no-scrollbar::-webkit-scrollbar {
             display: none;
@@ -83,6 +97,10 @@
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
+        @keyframes popIn {
+            from { transform: scale(0.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
         .animate-toast-in {
             animation: toastIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         }
@@ -90,59 +108,62 @@
             animation: toastOut 0.3s ease-in forwards;
         }
         .animate-fade-in {
-            animation: fadeIn 0.4s ease-out forwards;
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        .modal-pop {
+            animation: popIn 0.25s ease-out;
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-purple-600 selection:text-white relative">
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-sky-500 selection:text-slate-950 relative">
 
     <!-- FLOATING SUPPORT BUTTON -->
-    <button onclick="goToSupportPage()" class="fixed bottom-6 right-6 z-50 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold px-5 py-3.5 rounded-full shadow-2xl flex items-center gap-3 transition-all duration-300 hover:scale-105 border border-purple-400/30">
-        <i class="fa-solid fa-headset text-xl"></i>
-        <span class="text-sm">پشتیبانی</span>
+    <button onclick="goToSupportPage()" class="fixed bottom-6 right-6 z-50 bg-[#0f172a] hover:bg-[#1e293b] text-[#f8fafc] font-bold px-5 py-3.5 rounded-[16px] shadow-[0_10px_25px_rgba(0,0,0,0.45)] flex items-center gap-2.5 transition-all duration-200 active:scale-95 border border-white/15">
+        <span class="text-lg">🎧</span>
+        <span class="text-sm text-[#38bdf8]">پشتیبانی</span>
     </button>
 
     <!-- NOTIFICATION TOAST -->
     <div id="notification-toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-sm w-11/12">
-        <div class="glass-card border border-emerald-500/50 bg-slate-900/95 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-xl">
-            <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-lg flex-shrink-0">
-                <i class="fa-solid fa-circle-check"></i>
+        <div class="surface-inset border border-[#10b981]/50 text-[#f8fafc] px-4 py-3 rounded-[16px] shadow-[0_12px_30px_rgba(0,0,0,0.55)] flex items-center gap-3">
+            <div class="w-9 h-9 rounded-[10px] bg-[#10b981]/20 flex items-center justify-center text-[#10b981] text-base font-bold flex-shrink-0">
+                ✓
             </div>
             <div class="flex-grow">
-                <h4 class="text-xs font-bold text-emerald-400">اعلان فروشگاه</h4>
+                <h4 class="text-xs font-bold text-[#10b981]">اعلان فروشگاه</h4>
                 <p id="toast-message" class="text-xs text-slate-200 mt-0.5 font-semibold">محصول با موفقیت به سبد خرید اضافه شد!</p>
             </div>
         </div>
     </div>
 
     <!-- HEADER NAVIGATION -->
-    <header class="sticky top-0 z-40 glass-card border-b border-slate-800 px-4 py-3 shadow-xl">
+    <header class="sticky top-0 z-40 bg-[#0f172a]/95 backdrop-blur-md border-b border-white/10 px-4 py-3 shadow-xl">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <button onclick="handleProfileHeaderClick()" class="flex items-center gap-2 bg-slate-800/80 hover:bg-purple-600/30 text-purple-300 border border-purple-500/30 hover:border-purple-500 px-3 py-2 rounded-xl transition duration-300 group">
-                    <div class="w-8 h-8 rounded-full bg-purple-600/40 flex items-center justify-center text-purple-200 group-hover:bg-purple-500 group-hover:text-white transition">
-                        <i class="fa-solid fa-user"></i>
+                <button onclick="handleProfileHeaderClick()" class="flex items-center gap-2 bg-white/[0.08] hover:bg-white/[0.14] text-[#f8fafc] border border-white/15 px-3.5 py-2 rounded-[12px] transition duration-200 active:scale-95 group">
+                    <div class="w-7 h-7 rounded-[8px] bg-[#38bdf8]/15 text-[#38bdf8] flex items-center justify-center text-sm">
+                        👤
                     </div>
-                    <span id="user-display-name" class="text-xs sm:text-sm font-semibold">حساب کاربری / ثبت نام</span>
+                    <span id="user-display-name" class="text-xs sm:text-sm font-bold">حساب کاربری / ثبت نام</span>
                 </button>
             </div>
             <div class="flex items-center gap-3">
-                <span class="font-black text-xl bg-gradient-to-r from-purple-400 via-pink-400 to-amber-300 bg-clip-text text-transparent">
+                <span class="font-bold text-lg sm:text-xl text-[#38bdf8]">
                     مارول سیتی
                 </span>
             </div>
         </div>
 
-        <div class="max-w-7xl mx-auto mt-3 pt-2 border-t border-slate-800/60">
-            <nav class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-1">
-                <button onclick="setActiveTab('home')" id="tab-home" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg shadow-purple-600/30">
-                    <i class="fa-solid fa-house ml-1"></i> صفحه اصلی
+        <div class="max-w-7xl mx-auto mt-3 pt-2.5 border-t border-white/10">
+            <nav class="flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto no-scrollbar pb-1">
+                <button onclick="setActiveTab('home')" id="tab-home" class="tab-btn px-4 py-2 rounded-[12px] text-sm font-bold whitespace-nowrap transition active:scale-95 bg-[#3b82f6] text-white shadow-[0_6px_16px_rgba(59,130,246,0.35)]">
+                    🏠 صفحه اصلی
                 </button>
-                <button onclick="setActiveTab('gap')" id="tab-gap" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition bg-slate-800 text-slate-300 hover:bg-slate-700">
-                    <i class="fa-solid fa-users ml-1"></i> گپ
+                <button onclick="setActiveTab('gap')" id="tab-gap" class="tab-btn px-4 py-2 rounded-[12px] text-sm font-bold whitespace-nowrap transition active:scale-95 bg-white/[0.08] text-slate-200 border border-white/15 hover:bg-white/[0.14]">
+                    👥 گپ
                 </button>
-                <button onclick="setActiveTab('channel')" id="tab-channel" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition bg-slate-800 text-slate-300 hover:bg-slate-700">
-                    <i class="fa-solid fa-bullhorn ml-1"></i> چنل
+                <button onclick="setActiveTab('channel')" id="tab-channel" class="tab-btn px-4 py-2 rounded-[12px] text-sm font-bold whitespace-nowrap transition active:scale-95 bg-white/[0.08] text-slate-200 border border-white/15 hover:bg-white/[0.14]">
+                    📢 چنل
                 </button>
             </nav>
         </div>
@@ -152,17 +173,17 @@
     <main class="max-w-7xl mx-auto px-4 py-6 w-full flex-grow">
         <div class="flex items-center justify-between mb-6">
             <div>
-                <h1 id="page-title" class="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-2">
-                    <span class="w-3 h-8 bg-purple-500 rounded-full inline-block"></span>
+                <h1 id="page-title" class="text-2xl sm:text-3xl font-bold text-[#38bdf8] flex items-center gap-2.5">
+                    <span class="w-2.5 h-7 bg-[#38bdf8] rounded-full inline-block"></span>
                     محصولات آفر‌دار و ویژه
                 </h1>
-                <p id="page-subtitle" class="text-xs sm:text-sm text-slate-400 mt-1">تخفیف‌های داغ و محدود تمامی بخش‌ها</p>
+                <p id="page-subtitle" class="text-xs sm:text-sm text-[#94a3b8] mt-1">تخفیف‌های داغ و محدود تمامی بخش‌ها</p>
             </div>
             
-            <button onclick="toggleCartModal()" class="relative bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-slate-950 font-bold px-4 py-2 rounded-xl shadow-lg shadow-amber-500/20 flex items-center gap-2 transition">
-                <i class="fa-solid fa-cart-shopping"></i>
-                <span class="hidden sm:inline">سبد خرید</span>
-                <span id="cart-count" class="bg-slate-950 text-amber-400 text-xs w-5 h-5 rounded-full flex items-center justify-center font-black">0</span>
+            <button onclick="toggleCartModal()" class="relative bg-[#10b981] hover:bg-[#059669] text-white font-bold px-4 py-2.5 rounded-[12px] shadow-[0_6px_16px_rgba(16,185,129,0.35)] flex items-center gap-2 transition active:scale-95">
+                <span>🛒</span>
+                <span class="hidden sm:inline text-sm">سبد خرید</span>
+                <span id="cart-count" class="bg-[#0f172a] text-[#f8fafc] text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
             </button>
         </div>
 
@@ -170,55 +191,55 @@
     </main>
 
     <!-- FOOTER SECTION -->
-    <footer class="glass-card border-t border-slate-800 mt-12 py-8 px-4">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-            <div class="space-y-3">
-                <h3 class="text-lg font-bold text-purple-400 flex items-center gap-2">
-                    <i class="fa-solid fa-circle-info"></i> درباره سایت ما
+    <footer class="bg-[#0f172a] border-t border-white/10 mt-12 py-8 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+            <div class="surface-inset p-5 rounded-[16px] space-y-2.5">
+                <h3 class="text-base font-bold text-[#38bdf8] flex items-center gap-2">
+                    <span>ℹ️</span> درباره سایت ما
                 </h3>
-                <p id="footer-description" class="text-sm text-slate-300 leading-relaxed max-w-md">
+                <p id="footer-description" class="text-sm text-[#94a3b8] leading-relaxed max-w-md">
                     در حال بارگذاری توضیحات سایت...
                 </p>
             </div>
 
-            <div class="bg-slate-800/60 border border-slate-700/60 p-5 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white text-2xl shadow-lg shadow-cyan-500/30">
-                        <i class="fa-solid fa-headset"></i>
+            <div class="surface-inset p-5 rounded-[16px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-[12px] bg-white/[0.08] border border-white/15 flex items-center justify-center text-xl">
+                        🎧
                     </div>
                     <div>
-                        <h4 class="font-bold text-white text-base">پشتیبانی آنلاین مارول سیتی</h4>
-                        <p class="text-xs text-slate-400 mt-1">پاسخگویی سریع در کانال و پشتیبانی</p>
+                        <h4 class="font-bold text-[#f8fafc] text-base">پشتیبانی آنلاین مارول سیتی</h4>
+                        <p class="text-xs text-[#94a3b8] mt-1">پاسخگویی سریع در کانال و پشتیبانی</p>
                     </div>
                 </div>
-                <a id="channel-link-btn" href="#" target="_blank" class="w-full sm:w-auto text-center bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl transition duration-300 flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/10">
+                <a id="channel-link-btn" href="#" target="_blank" class="w-full sm:w-auto text-center bg-[#3b82f6] hover:bg-[#2563eb] text-white font-bold px-5 py-2.5 rounded-[12px] transition duration-200 active:scale-95 flex items-center justify-center gap-2">
                     ورود به کانال
                 </a>
             </div>
         </div>
         
-        <div class="text-center text-xs text-slate-500 mt-8 pt-4 border-t border-slate-800">
+        <div class="text-center text-xs text-[#94a3b8] mt-8 pt-4 border-t border-white/10">
             تمامی حقوق محفوظ است © ۲۰۲۶ | مارول سیتی
         </div>
     </footer>
 
     <!-- ENTRY / CHOICE AUTH POPUP MODAL -->
-    <div id="auth-choice-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-purple-500/30 w-full max-w-sm rounded-3xl p-6 shadow-2xl relative text-center animate-fade-in">
-            <div class="w-16 h-16 rounded-full bg-purple-600/30 border border-purple-500/40 mx-auto flex items-center justify-center text-purple-300 text-2xl mb-4">
-                <i class="fa-solid fa-user-shield"></i>
+    <div id="auth-choice-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-[5px] hidden flex items-center justify-center p-4">
+        <div class="surface-panel modal-pop w-full max-w-sm rounded-[24px] p-6 relative text-center">
+            <div class="w-14 h-14 rounded-[16px] bg-white/[0.08] border border-white/15 mx-auto flex items-center justify-center text-2xl mb-4">
+                🔐
             </div>
-            <h3 class="text-xl font-bold text-white mb-2">ورود / ثبت نام</h3>
-            <p id="auth-choice-msg" class="text-xs text-slate-400 mb-6">لطفاً یکی از گزینه‌های زیر را انتخاب کنید:</p>
+            <h3 class="text-xl font-bold text-[#38bdf8] mb-2">ورود / ثبت نام</h3>
+            <p id="auth-choice-msg" class="text-xs text-[#94a3b8] mb-6">لطفاً یکی از گزینه‌های زیر را انتخاب کنید:</p>
 
             <div class="space-y-3">
-                <button onclick="showLoginForm()" class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold py-3 rounded-xl text-sm transition shadow-lg shadow-purple-600/30">
+                <button onclick="showLoginForm()" class="w-full bg-[#3b82f6] hover:bg-[#2563eb] text-white font-bold py-3 rounded-[12px] text-sm transition active:scale-95">
                     ورود (با رمز عبور)
                 </button>
-                <button onclick="showRegisterForm()" class="w-full bg-slate-800 hover:bg-slate-700 text-purple-300 border border-purple-500/30 font-bold py-3 rounded-xl text-sm transition">
+                <button onclick="showRegisterForm()" class="w-full bg-white/[0.08] hover:bg-white/[0.14] text-[#f8fafc] border border-white/15 font-bold py-3 rounded-[12px] text-sm transition active:scale-95">
                     ثبت نام (جدید)
                 </button>
-                <button onclick="closeAuthChoiceModal()" class="w-full text-rose-500 hover:text-rose-400 font-bold py-2 text-xs transition">
+                <button onclick="closeAuthChoiceModal()" class="w-full bg-[#ef4444] hover:bg-[#dc2626] text-white font-bold py-2.5 rounded-[12px] text-xs transition active:scale-95">
                     انصراف
                 </button>
             </div>
@@ -226,27 +247,27 @@
     </div>
 
     <!-- FORM AUTH MODAL -->
-    <div id="auth-form-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-purple-500/30 w-full max-w-md rounded-3xl p-6 shadow-2xl relative animate-fade-in">
-            <button onclick="closeAuthFormModal()" class="absolute top-4 left-4 text-slate-400 hover:text-white text-lg w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center">
-                <i class="fa-solid fa-xmark"></i>
+    <div id="auth-form-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-[5px] hidden flex items-center justify-center p-4">
+        <div class="surface-panel modal-pop w-full max-w-md rounded-[24px] p-6 relative">
+            <button onclick="closeAuthFormModal()" class="absolute top-4 left-4 bg-[#ef4444] hover:bg-[#dc2626] text-white text-sm font-bold w-9 h-9 rounded-[12px] flex items-center justify-center transition active:scale-95">
+                ✕
             </button>
-            <h3 id="auth-form-title" class="text-xl font-bold text-white mb-4">ثبت نام</h3>
-            <div id="auth-alert" class="hidden text-xs p-3 rounded-xl mb-4"></div>
+            <h3 id="auth-form-title" class="text-xl font-bold text-[#38bdf8] mb-4">ثبت نام</h3>
+            <div id="auth-alert" class="hidden text-xs p-3 rounded-[12px] mb-4"></div>
             <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-400 mb-1">نام کاربری (حروف انگلیسی، بیش از ۴ حرف)</label>
-                    <input type="text" id="auth-username" required dir="ltr" class="w-full bg-slate-800 border border-slate-700 text-white text-sm rounded-xl px-3 py-2.5 focus:outline-none focus:border-purple-500">
+                    <label class="block text-xs font-semibold text-[#cbd5e1] mb-1.5">نام کاربری (حروف انگلیسی، بیش از ۴ حرف)</label>
+                    <input type="text" id="auth-username" required dir="ltr" class="w-full bg-[#1e293b] border border-[#475569] focus:border-[#38bdf8] text-white text-sm rounded-[10px] px-3.5 py-2.5 outline-none transition">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-400 mb-1">رمز عبور (بیش از ۴ حرف)</label>
-                    <input type="password" id="auth-password" required dir="ltr" class="w-full bg-slate-800 border border-slate-700 text-white text-sm rounded-xl px-3 py-2.5 focus:outline-none focus:border-purple-500">
+                    <label class="block text-xs font-semibold text-[#cbd5e1] mb-1.5">رمز عبور (بیش از ۴ حرف)</label>
+                    <input type="password" id="auth-password" required dir="ltr" class="w-full bg-[#1e293b] border border-[#475569] focus:border-[#38bdf8] text-white text-sm rounded-[10px] px-3.5 py-2.5 outline-none transition">
                 </div>
                 <div class="pt-2 flex gap-3">
-                    <button type="submit" id="auth-submit-btn" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-2.5 rounded-xl text-sm transition">
+                    <button type="submit" id="auth-submit-btn" class="flex-1 bg-[#3b82f6] hover:bg-[#2563eb] text-white font-bold py-3 rounded-[12px] text-sm transition active:scale-95">
                         تایید
                     </button>
-                    <button type="button" onclick="closeAuthFormModal()" class="w-1/3 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2.5 rounded-xl text-sm transition">
+                    <button type="button" onclick="closeAuthFormModal()" class="w-1/3 bg-[#475569] hover:bg-[#334155] text-white font-bold py-3 rounded-[12px] text-sm transition active:scale-95">
                         انصراف
                     </button>
                 </div>
@@ -255,35 +276,35 @@
     </div>
 
     <!-- PROFILE MANAGEMENT MODAL -->
-    <div id="profile-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-purple-500/30 w-full max-w-md rounded-3xl p-6 shadow-2xl relative animate-fade-in">
-            <button onclick="toggleProfileModal()" class="absolute top-4 left-4 text-slate-400 hover:text-white text-lg w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center">
-                <i class="fa-solid fa-xmark"></i>
+    <div id="profile-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-[5px] hidden flex items-center justify-center p-4">
+        <div class="surface-panel modal-pop w-full max-w-md rounded-[24px] p-6 relative">
+            <button onclick="toggleProfileModal()" class="absolute top-4 left-4 bg-[#ef4444] hover:bg-[#dc2626] text-white text-sm font-bold w-9 h-9 rounded-[12px] flex items-center justify-center transition active:scale-95">
+                ✕
             </button>
             <div class="flex items-center gap-3 mb-6">
-                <div class="w-12 h-12 rounded-2xl bg-purple-600/30 border border-purple-500/40 flex items-center justify-center text-purple-300 text-xl">
-                    <i class="fa-solid fa-id-card"></i>
+                <div class="w-11 h-11 rounded-[12px] bg-white/[0.08] border border-white/15 flex items-center justify-center text-xl">
+                    👤
                 </div>
                 <div>
-                    <h3 class="text-xl font-bold text-white">مدیریت حساب کاربری</h3>
-                    <p class="text-xs text-purple-400">مشاهده و ویرایش مشخصات اکانت</p>
+                    <h3 class="text-xl font-bold text-[#38bdf8]">مدیریت حساب کاربری</h3>
+                    <p class="text-xs text-[#94a3b8]">مشاهده و ویرایش مشخصات اکانت</p>
                 </div>
             </div>
-            <div id="profile-alert" class="hidden text-xs p-3 rounded-xl mb-4"></div>
+            <div id="profile-alert" class="hidden text-xs p-3 rounded-[12px] mb-4"></div>
             <form onsubmit="handleProfileUpdate(event)" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-400 mb-1">نام کاربری جدید</label>
-                    <input type="text" id="edit-username" required dir="ltr" class="w-full bg-slate-800 border border-slate-700 text-white text-sm rounded-xl px-3 py-2.5 focus:outline-none focus:border-purple-500">
+                    <label class="block text-xs font-semibold text-[#cbd5e1] mb-1.5">نام کاربری جدید</label>
+                    <input type="text" id="edit-username" required dir="ltr" class="w-full bg-[#1e293b] border border-[#475569] focus:border-[#38bdf8] text-white text-sm rounded-[10px] px-3.5 py-2.5 outline-none transition">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-400 mb-1">رمز عبور جدید</label>
-                    <input type="text" id="edit-password" required dir="ltr" class="w-full bg-slate-800 border border-slate-700 text-white text-sm rounded-xl px-3 py-2.5 focus:outline-none focus:border-purple-500">
+                    <label class="block text-xs font-semibold text-[#cbd5e1] mb-1.5">رمز عبور جدید</label>
+                    <input type="text" id="edit-password" required dir="ltr" class="w-full bg-[#1e293b] border border-[#475569] focus:border-[#38bdf8] text-white text-sm rounded-[10px] px-3.5 py-2.5 outline-none transition">
                 </div>
                 <div class="pt-2 flex gap-3">
-                    <button type="submit" class="flex-1 bg-purple-600 hover:bg-purple-500 text-white font-bold py-2.5 rounded-xl text-sm transition">
+                    <button type="submit" class="flex-1 bg-[#3b82f6] hover:bg-[#2563eb] text-white font-bold py-2.5 rounded-[12px] text-sm transition active:scale-95">
                         ذخیره تغییرات
                     </button>
-                    <button type="button" onclick="logoutUser()" class="bg-rose-600/20 text-rose-400 hover:bg-rose-600 hover:text-white border border-rose-500/30 font-bold px-4 py-2.5 rounded-xl text-sm transition">
+                    <button type="button" onclick="logoutUser()" class="bg-[#ef4444]/20 text-[#f87171] hover:bg-[#ef4444] hover:text-white font-bold px-4 py-2.5 rounded-[12px] text-sm transition active:scale-95">
                         خروج
                     </button>
                 </div>
@@ -292,51 +313,51 @@
     </div>
 
     <!-- PRODUCT DETAILS MODAL -->
-    <div id="product-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-purple-500/30 w-full max-w-lg rounded-3xl p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto animate-fade-in">
-            <button onclick="toggleProductModal()" class="absolute top-4 left-4 text-slate-400 hover:text-white text-lg w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center z-10">
-                <i class="fa-solid fa-xmark"></i>
+    <div id="product-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-[5px] hidden flex items-center justify-center p-4">
+        <div class="surface-panel modal-pop w-full max-w-lg rounded-[24px] p-6 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="toggleProductModal()" class="absolute top-4 left-4 bg-[#ef4444] hover:bg-[#dc2626] text-white text-sm font-bold w-9 h-9 rounded-[12px] flex items-center justify-center z-10 transition active:scale-95">
+                ✕
             </button>
             <div id="modal-content"></div>
         </div>
     </div>
 
     <!-- IMAGE LIGHTBOX / ZOOM MODAL -->
-    <div id="image-lightbox-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex flex-col items-center justify-center p-4">
-        <button onclick="closeLightbox()" class="absolute top-6 left-6 text-slate-300 hover:text-white text-xl w-10 h-10 rounded-full bg-slate-800/80 flex items-center justify-center z-10 transition">
-            <i class="fa-solid fa-xmark"></i>
+    <div id="image-lightbox-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-[5px] hidden flex flex-col items-center justify-center p-4">
+        <button onclick="closeLightbox()" class="absolute top-6 left-6 bg-[#ef4444] hover:bg-[#dc2626] text-white text-sm font-bold w-10 h-10 rounded-[12px] flex items-center justify-center z-10 transition active:scale-95">
+            ✕
         </button>
         <div class="max-w-4xl max-h-[75vh] flex items-center justify-center overflow-hidden">
-            <img id="lightbox-img" src="" class="max-w-full max-h-[70vh] object-contain rounded-2xl border border-slate-700 shadow-2xl" alt="تصویر بزرگ شده">
+            <img id="lightbox-img" src="" class="max-w-full max-h-[70vh] object-contain rounded-[16px] border border-white/15 shadow-2xl" alt="تصویر بزرگ شده">
         </div>
         <div class="mt-6">
-            <a id="lightbox-download-btn" href="" download="marvel-image.jpg" class="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold px-6 py-3 rounded-xl shadow-lg flex items-center gap-2 transition">
-                <i class="fa-solid fa-download"></i> دانلود عکس
+            <a id="lightbox-download-btn" href="" download="marvel-image.jpg" class="bg-[#3b82f6] hover:bg-[#2563eb] text-white font-bold px-6 py-3 rounded-[12px] shadow-lg flex items-center gap-2 transition active:scale-95">
+                <span>⬇️</span> دانلود عکس
             </a>
         </div>
     </div>
 
     <!-- SHOPPING CART MODAL -->
-    <div id="cart-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-amber-500/30 w-full max-w-lg rounded-3xl p-6 shadow-2xl relative flex flex-col max-h-[85vh] animate-fade-in">
-            <button onclick="toggleCartModal()" class="absolute top-4 left-4 text-slate-400 hover:text-white text-lg w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center">
-                <i class="fa-solid fa-xmark"></i>
+    <div id="cart-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-[5px] hidden flex items-center justify-center p-4">
+        <div class="surface-panel modal-pop w-full max-w-lg rounded-[24px] p-6 relative flex flex-col max-h-[85vh]">
+            <button onclick="toggleCartModal()" class="absolute top-4 left-4 bg-[#ef4444] hover:bg-[#dc2626] text-white text-sm font-bold w-9 h-9 rounded-[12px] flex items-center justify-center transition active:scale-95">
+                ✕
             </button>
             <div class="flex items-center gap-3 mb-4">
-                <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 text-xl">
-                    <i class="fa-solid fa-basket-shopping"></i>
+                <div class="w-10 h-10 rounded-[12px] bg-white/[0.08] border border-white/15 flex items-center justify-center text-xl">
+                    🛒
                 </div>
-                <h3 class="text-xl font-bold text-white">سبد خرید شما</h3>
+                <h3 class="text-xl font-bold text-[#38bdf8]">سبد خرید شما</h3>
             </div>
             <div id="cart-items" class="flex-grow overflow-y-auto space-y-3 my-3 pr-1">
-                <p class="text-center text-slate-500 py-8 text-sm">سبد خرید شما خالی است.</p>
+                <p class="text-center text-[#94a3b8] py-8 text-sm">سبد خرید شما خالی است.</p>
             </div>
-            <div class="pt-4 border-t border-slate-800 space-y-3">
-                <div class="flex justify-between items-center text-sm font-bold text-slate-300">
+            <div class="pt-4 border-t border-white/10 space-y-3">
+                <div class="flex justify-between items-center text-sm font-bold text-slate-200">
                     <span>مبلغ قابل پرداخت:</span>
-                    <span id="cart-total-price" class="text-lg text-amber-400">۰ تومان</span>
+                    <span id="cart-total-price" class="text-lg text-[#10b981]">۰ تومان</span>
                 </div>
-                <button onclick="finalizeOrder()" class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-black py-3 rounded-xl text-base transition shadow-lg shadow-emerald-500/20">
+                <button onclick="finalizeOrder()" class="w-full bg-[#10b981] hover:bg-[#059669] text-white font-bold py-3 rounded-[12px] text-base transition active:scale-95 shadow-[0_6px_16px_rgba(16,185,129,0.3)]">
                     ثبت نهایی سفارش
                 </button>
             </div>
@@ -507,7 +528,7 @@
 
         function showAuthAlert(msg, isError = true) {
             const el = document.getElementById('auth-alert');
-            el.className = `text-xs p-3 rounded-xl mb-4 ${isError ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'}`;
+            el.className = `text-xs p-3 rounded-[12px] mb-4 ${isError ? 'bg-[#ef4444]/20 text-[#f87171]' : 'bg-[#10b981]/20 text-[#34d399]'}`;
             el.innerText = msg;
             el.classList.remove('hidden');
         }
@@ -570,7 +591,7 @@
                 });
                 const data = await res.json();
                 if (!res.ok) {
-                    pAlert.className = "text-xs p-3 rounded-xl mb-4 bg-rose-500/20 text-rose-300 border border-rose-500/30";
+                    pAlert.className = "text-xs p-3 rounded-[12px] mb-4 bg-[#ef4444]/20 text-[#f87171]";
                     pAlert.innerText = data.message || "خطا در به‌روزرسانی";
                     pAlert.classList.remove('hidden');
                     return;
@@ -578,11 +599,11 @@
                 currentUser = data.user;
                 localStorage.setItem('app_user', JSON.stringify(currentUser));
                 updateUserUI();
-                pAlert.className = "text-xs p-3 rounded-xl mb-4 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+                pAlert.className = "text-xs p-3 rounded-[12px] mb-4 bg-[#10b981]/20 text-[#34d399]";
                 pAlert.innerText = "اطلاعات با موفقیت ویرایش شد.";
                 pAlert.classList.remove('hidden');
             } catch (err) {
-                pAlert.className = "text-xs p-3 rounded-xl mb-4 bg-rose-500/20 text-rose-300 border border-rose-500/30";
+                pAlert.className = "text-xs p-3 rounded-[12px] mb-4 bg-[#ef4444]/20 text-[#f87171]";
                 pAlert.innerText = "خطا در برقراری ارتباط با سرور.";
                 pAlert.classList.remove('hidden');
             }
@@ -638,7 +659,7 @@
             const cartItemsContainer = document.getElementById('cart-items');
             
             if (cart.length === 0) {
-                cartItemsContainer.innerHTML = `<p class="text-center text-slate-500 py-8 text-sm">سبد خرید شما خالی است.</p>`;
+                cartItemsContainer.innerHTML = `<p class="text-center text-[#94a3b8] py-8 text-sm">سبد خرید شما خالی است.</p>`;
                 document.getElementById('cart-total-price').innerText = "۰ تومان";
                 return;
             }
@@ -648,20 +669,20 @@
 
             cart.forEach((item, index) => {
                 const itemDiv = document.createElement('div');
-                itemDiv.className = "bg-slate-800/80 p-3 rounded-xl border border-slate-700 flex items-center justify-between gap-3";
+                itemDiv.className = "surface-inset p-3 rounded-[12px] flex items-center justify-between gap-3";
                 const rawPrice = getProductRawPrice(item);
                 totalPrice += rawPrice;
 
                 itemDiv.innerHTML = `
                     <div class="flex items-center gap-3">
-                        <img src="${item.mainImg || ''}" class="w-12 h-12 object-cover rounded-lg" onerror="this.src='https://placehold.co/100x100/1e293b/a855f7?text=Product'">
+                        <img src="${item.mainImg || ''}" class="w-12 h-12 object-cover rounded-[10px]" onerror="this.src='https://placehold.co/100x100/0f172a/38bdf8?text=Product'">
                         <div>
-                            <h4 class="text-sm font-bold text-white">${item.name || ''}</h4>
-                            <p class="text-xs text-amber-400 font-semibold">${formatPrice(rawPrice)} تومان</p>
+                            <h4 class="text-sm font-bold text-[#f8fafc]">${item.name || ''}</h4>
+                            <p class="text-xs text-[#10b981] font-bold">${formatPrice(rawPrice)} تومان</p>
                         </div>
                     </div>
-                    <button onclick="removeFromCart(${index})" class="text-rose-400 hover:text-rose-300 text-sm p-1 transition">
-                        <i class="fa-solid fa-trash"></i>
+                    <button onclick="removeFromCart(${index})" class="bg-[#ef4444]/20 text-[#f87171] hover:bg-[#ef4444] hover:text-white text-sm w-9 h-9 rounded-[10px] flex items-center justify-center transition active:scale-95">
+                        🗑️
                     </button>
                 `;
                 cartItemsContainer.appendChild(itemDiv);
@@ -692,8 +713,8 @@
                 renderProducts();
             } catch (error) {
                 document.getElementById('products-container').innerHTML = `
-                    <div class="col-span-full text-center py-12 text-rose-400">
-                        <i class="fa-solid fa-triangle-exclamation text-4xl mb-3"></i>
+                    <div class="col-span-full text-center py-12 text-[#f87171]">
+                        <div class="text-4xl mb-3">⚠️</div>
                         <p>خطا در برقراری ارتباط با سرور.</p>
                     </div>
                 `;
@@ -702,7 +723,7 @@
 
         function updateBackground(tab) {
             const bgImage = tabBackgrounds[tab] || tabBackgrounds['home'];
-            document.body.style.backgroundImage = `linear-gradient(rgba(124, 58, 237, 0.15), rgba(124, 58, 237, 0.15)), url('${bgImage}')`;
+            document.body.style.backgroundImage = `linear-gradient(135deg, rgba(15, 23, 42, 0.86) 0%, rgba(30, 41, 59, 0.86) 100%), url('${bgImage}')`;
         }
 
         function renderProducts() {
@@ -733,8 +754,8 @@
 
             if (productKeys.length === 0) {
                 container.innerHTML = `
-                    <div class="col-span-full text-center py-12 text-slate-500">
-                        <i class="fa-solid fa-box-open text-4xl mb-3"></i>
+                    <div class="col-span-full text-center py-12 text-[#94a3b8]">
+                        <div class="text-4xl mb-3">📦</div>
                         <p>هیچ محصولی در این بخش یافت نشد.</p>
                     </div>
                 `;
@@ -744,41 +765,41 @@
             productKeys.forEach(key => {
                 const product = productsObj[key];
                 const card = document.createElement('div');
-                card.className = "glass-card rounded-2xl overflow-hidden border border-slate-800 hover:border-purple-500/50 transition-all duration-300 flex flex-col justify-between neon-border cursor-pointer";
+                card.className = "glass-card rounded-[16px] overflow-hidden transition-all duration-200 flex flex-col justify-between neon-border cursor-pointer";
                 card.onclick = () => openProductDetails(product);
 
                 let priceHTML = '';
                 if (currentTab === 'home') {
                     priceHTML = `
                         <div class="flex items-center gap-2">
-                            <span class="text-xs text-slate-500 line-through">${formatPrice(product.priceMain)} تومان</span>
-                            <span class="text-lg sm:text-xl font-extrabold text-amber-400">${formatPrice(product.priceDiscount)} تومان</span>
+                            <span class="text-xs text-[#94a3b8] line-through">${formatPrice(product.priceMain)} تومان</span>
+                            <span class="text-lg sm:text-xl font-bold text-[#10b981]">${formatPrice(product.priceDiscount)} تومان</span>
                         </div>
                     `;
                 } else {
                     priceHTML = `
                         <div class="flex items-center gap-2">
-                            <span class="text-sm sm:text-base font-extrabold text-amber-400">${formatPrice(product.priceSingle)} تومان</span>
+                            <span class="text-sm sm:text-base font-bold text-[#10b981]">${formatPrice(product.priceSingle)} تومان</span>
                         </div>
                     `;
                 }
 
                 card.innerHTML = `
                     <div>
-                        <div class="relative h-44 sm:h-48 overflow-hidden">
-                            <img src="${product.mainImg || ''}" alt="${product.name || ''}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/1e293b/a855f7?text=Marvel+City'">
-                            ${product.tag ? `<span class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-purple-600/90 text-white text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-full shadow-md">${product.tag}</span>` : ''}
+                        <div class="relative h-44 sm:h-48 overflow-hidden bg-[#0f172a]">
+                            <img src="${product.mainImg || ''}" alt="${product.name || ''}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/0f172a/38bdf8?text=Marvel+City'">
+                            ${product.tag ? `<span class="absolute top-2.5 right-2.5 bg-[#0f172a]/90 text-[#38bdf8] border border-white/15 text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-[10px]">${product.tag}</span>` : ''}
                         </div>
                         <div class="p-4 sm:p-5">
-                            <h3 class="font-bold text-base sm:text-lg text-white mb-2">${product.name || 'بدون نام'}</h3>
+                            <h3 class="font-bold text-base sm:text-lg text-[#f8fafc] mb-2">${product.name || 'بدون نام'}</h3>
                             ${priceHTML}
                         </div>
                     </div>
                     <div class="p-4 sm:p-5 pt-0 flex gap-2">
-                        <button onclick="event.stopPropagation(); addToCart(${JSON.stringify(product).replace(/"/g, '&quot;')})" class="flex-1 bg-slate-800 hover:bg-slate-700 text-purple-300 font-bold py-2.5 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1 transition">
-                            <i class="fa-solid fa-cart-plus"></i> افزودن
+                        <button onclick="event.stopPropagation(); addToCart(${JSON.stringify(product).replace(/"/g, '&quot;')})" class="flex-1 bg-white/[0.08] hover:bg-white/[0.15] text-[#f8fafc] border border-white/15 font-bold py-2.5 rounded-[12px] text-xs sm:text-sm flex items-center justify-center gap-1 transition active:scale-95">
+                            <span>🛒</span> افزودن
                         </button>
-                        <button onclick="event.stopPropagation(); requireAuthAction(() => { addToCart(${JSON.stringify(product).replace(/"/g, '&quot;')}); toggleCartModal(); })" class="flex-1 bg-purple-600 hover:bg-purple-500 text-white font-bold py-2.5 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1 transition">
+                        <button onclick="event.stopPropagation(); requireAuthAction(() => { addToCart(${JSON.stringify(product).replace(/"/g, '&quot;')}); toggleCartModal(); })" class="flex-1 bg-[#3b82f6] hover:bg-[#2563eb] text-white font-bold py-2.5 rounded-[12px] text-xs sm:text-sm flex items-center justify-center gap-1 transition active:scale-95">
                             ثبت سفارش
                         </button>
                     </div>
@@ -793,11 +814,11 @@
             if (product.extraImgs) {
                 const imgsArray = Array.isArray(product.extraImgs) ? product.extraImgs : Object.values(product.extraImgs);
                 if (imgsArray.length > 0) {
-                    let slides = imgsArray.map(img => `<img src="${img}" onclick="openLightbox('${img}')" class="w-40 h-28 object-cover rounded-xl border border-slate-700 flex-shrink-0 cursor-pointer hover:opacity-80 transition" onerror="this.src='https://placehold.co/200x150/1e293b/a855f7?text=Marvel+City'">`).join('');
+                    let slides = imgsArray.map(img => `<img src="${img}" onclick="openLightbox('${img}')" class="w-36 h-24 object-cover rounded-[10px] border border-white/15 flex-shrink-0 cursor-pointer hover:opacity-80 transition" onerror="this.src='https://placehold.co/200x150/0f172a/38bdf8?text=Marvel+City'">`).join('');
                     extraImagesHTML = `
                         <div class="mt-4">
-                            <label class="block text-xs font-semibold text-slate-400 mb-2">تصاویر بیشتر (اسکرول دستی افقی)</label>
-                            <div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+                            <label class="block text-xs font-semibold text-[#cbd5e1] mb-2">تصاویر بیشتر (اسکرول دستی افقی)</label>
+                            <div class="flex gap-2.5 overflow-x-auto no-scrollbar pb-2">
                                 ${slides}
                             </div>
                         </div>
@@ -809,49 +830,49 @@
             if (currentTab === 'home') {
                 priceDisplayHTML = `
                     <div class="flex items-center gap-3">
-                        <span class="text-sm text-slate-500 line-through">${formatPrice(product.priceMain)} تومان</span>
-                        <span class="text-xl font-extrabold text-amber-400">${formatPrice(product.priceDiscount)} تومان</span>
+                        <span class="text-sm text-[#94a3b8] line-through">${formatPrice(product.priceMain)} تومان</span>
+                        <span class="text-xl font-bold text-[#10b981]">${formatPrice(product.priceDiscount)} تومان</span>
                     </div>
                 `;
             } else {
                 priceDisplayHTML = `
-                    <span class="text-lg font-extrabold text-amber-400">${formatPrice(product.priceSingle)} تومان</span>
+                    <span class="text-lg font-bold text-[#10b981]">${formatPrice(product.priceSingle)} تومان</span>
                 `;
             }
 
             modalContent.innerHTML = `
                 <div class="space-y-4">
-                    <div class="relative h-56 rounded-2xl overflow-hidden border border-slate-700 cursor-pointer group" onclick="openLightbox('${product.mainImg || ''}')">
-                        <img src="${product.mainImg || ''}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/600x400/1e293b/a855f7?text=Marvel+City'">
-                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-sm gap-2 font-bold">
-                            <i class="fa-solid fa-expand"></i> بزرگنمایی تصویر
+                    <div class="relative h-56 rounded-[16px] overflow-hidden border border-white/10 bg-[#0f172a] cursor-pointer group" onclick="openLightbox('${product.mainImg || ''}')">
+                        <img src="${product.mainImg || ''}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/600x400/0f172a/38bdf8?text=Marvel+City'">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-sm gap-2 font-bold">
+                            <span>🔍</span> بزرگنمایی تصویر
                         </div>
-                        ${product.tag ? `<span class="absolute top-3 right-3 bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full">${product.tag}</span>` : ''}
+                        ${product.tag ? `<span class="absolute top-3 right-3 bg-[#0f172a]/90 text-[#38bdf8] border border-white/15 text-xs font-bold px-3 py-1 rounded-[10px]">${product.tag}</span>` : ''}
                     </div>
                     <div>
-                        <h2 class="text-xl font-bold text-white mb-2">${product.name || ''}</h2>
+                        <h2 class="text-xl font-bold text-[#f8fafc] mb-2">${product.name || ''}</h2>
                         ${priceDisplayHTML}
                     </div>
                     ${extraImagesHTML}
                     <div>
-                        <label class="block text-xs font-semibold text-slate-400 mb-1">توضیحات</label>
-                        <p class="text-sm text-slate-300 bg-slate-800/60 p-3 rounded-xl border border-slate-700/50 leading-relaxed">${product.desc || 'توضیحاتی موجود نیست.'}</p>
+                        <label class="block text-xs font-semibold text-[#cbd5e1] mb-1">توضیحات</label>
+                        <p class="text-sm text-[#94a3b8] surface-inset p-3 rounded-[12px] leading-relaxed">${product.desc || 'توضیحاتی موجود نیست.'}</p>
                     </div>
-                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700 space-y-2">
+                    <div class="surface-inset p-4 rounded-[12px] space-y-2">
                         <div class="flex justify-between text-xs sm:text-sm">
-                            <span class="text-slate-400">شماره کارت:</span>
-                            <span class="text-white font-mono font-bold">${product.cardNum || 'مشخص نشده'}</span>
+                            <span class="text-[#94a3b8]">شماره کارت:</span>
+                            <span class="text-[#f8fafc] font-mono font-bold">${product.cardNum || 'مشخص نشده'}</span>
                         </div>
                         <div class="flex justify-between text-xs sm:text-sm">
-                            <span class="text-slate-400">صاحب کارت:</span>
-                            <span class="text-white font-bold">${product.cardName || 'مشخص نشده'}</span>
+                            <span class="text-[#94a3b8]">صاحب کارت:</span>
+                            <span class="text-[#f8fafc] font-bold">${product.cardName || 'مشخص نشده'}</span>
                         </div>
                     </div>
                     <div class="flex gap-3 pt-2">
-                        <button id="modal-add-btn" class="flex-1 bg-slate-800 hover:bg-slate-700 text-purple-300 font-bold py-3 rounded-xl text-sm flex items-center justify-center gap-2 transition">
-                            <i class="fa-solid fa-cart-plus"></i> افزودن به سبد خرید
+                        <button id="modal-add-btn" class="flex-1 bg-white/[0.08] hover:bg-white/[0.15] text-[#f8fafc] border border-white/15 font-bold py-3 rounded-[12px] text-sm flex items-center justify-center gap-2 transition active:scale-95">
+                            <span>🛒</span> افزودن به سبد خرید
                         </button>
-                        <button id="modal-order-btn" class="flex-1 bg-purple-600 hover:bg-purple-500 text-white font-bold py-3 rounded-xl text-sm flex items-center justify-center gap-2 transition">
+                        <button id="modal-order-btn" class="flex-1 bg-[#3b82f6] hover:bg-[#2563eb] text-white font-bold py-3 rounded-[12px] text-sm flex items-center justify-center gap-2 transition active:scale-95">
                             ثبت سفارش
                         </button>
                     </div>
@@ -888,11 +909,11 @@
             currentTab = tab;
             updateBackground(tab);
             document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.className = "tab-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition bg-slate-800 text-slate-300 hover:bg-slate-700";
+                btn.className = "tab-btn px-4 py-2 rounded-[12px] text-sm font-bold whitespace-nowrap transition active:scale-95 bg-white/[0.08] text-slate-200 border border-white/15 hover:bg-white/[0.14]";
             });
             const activeBtn = document.getElementById(`tab-${tab}`);
             if (activeBtn) {
-                activeBtn.className = "tab-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg shadow-purple-600/30";
+                activeBtn.className = "tab-btn px-4 py-2 rounded-[12px] text-sm font-bold whitespace-nowrap transition active:scale-95 bg-[#3b82f6] text-white shadow-[0_6px_16px_rgba(59,130,246,0.35)]";
             }
 
             const pageTitle = document.getElementById('page-title');
@@ -900,15 +921,15 @@
             const container = document.getElementById('products-container');
 
             if (tab === 'home') {
-                pageTitle.innerHTML = `<span class="w-3 h-8 bg-purple-500 rounded-full inline-block"></span> محصولات آفر‌دار و ویژه`;
+                pageTitle.innerHTML = `<span class="w-2.5 h-7 bg-[#38bdf8] rounded-full inline-block"></span> محصولات آفر‌دار و ویژه`;
                 pageSubtitle.innerText = "تخفیف‌های داغ و محدود تمامی بخش‌ها";
                 container.className = "grid grid-cols-1 gap-4 sm:gap-6 animate-fade-in";
             } else if (tab === 'gap') {
-                pageTitle.innerHTML = `<span class="w-3 h-8 bg-pink-500 rounded-full inline-block"></span> خدمات گپ`;
+                pageTitle.innerHTML = `<span class="w-2.5 h-7 bg-[#38bdf8] rounded-full inline-block"></span> خدمات گپ`;
                 pageSubtitle.innerText = "مدیریت، ارتقا و خدمات گروه‌ها";
                 container.className = "grid grid-cols-2 gap-4 sm:gap-6 animate-fade-in";
             } else if (tab === 'channel') {
-                pageTitle.innerHTML = `<span class="w-3 h-8 bg-cyan-500 rounded-full inline-block"></span> خدمات چنل`;
+                pageTitle.innerHTML = `<span class="w-2.5 h-7 bg-[#38bdf8] rounded-full inline-block"></span> خدمات چنل`;
                 pageSubtitle.innerText = "اشتراک‌ها، تبلیغات و خدمات کانال‌ها";
                 container.className = "grid grid-cols-2 gap-4 sm:gap-6 animate-fade-in";
             }
@@ -935,4 +956,3 @@
     </script>
 </body>
 </html>
- 
