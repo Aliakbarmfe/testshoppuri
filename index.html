@@ -20,12 +20,12 @@
                     },
                     colors: {
                         brand: {
-                            purple: '#3b82f6',
-                            dark: '#0f172a',
+                            purple: '#8a5cff',
+                            dark: '#0b0c1e',
                             card: '#1e293b',
-                            accent: '#38bdf8',
-                            gold: '#10b981',
-                            magenta: '#38bdf8'
+                            accent: '#2ee6c5',
+                            gold: '#ff7a1a',
+                            magenta: '#ff3d81'
                         }
                     }
                 }
@@ -33,21 +33,31 @@
         }
     </script>
     <style>
+        :root {
+            --bg: #0b0c1e;
+            --ink: #f3f1ff;
+            --mute: #9a9cc4;
+            --or: #ff7a1a;
+            --pk: #ff3d81;
+            --te: #2ee6c5;
+            --vi: #8a5cff;
+            --ease: cubic-bezier(.22,.8,.2,1);
+        }
         * {
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
         body {
             font-family: 'Vazirmatn', sans-serif;
-            color: #f8fafc;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--ink);
+            background: radial-gradient(90% 60% at 80% 0, #231049, var(--bg) 70%);
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
             background-attachment: fixed;
             transition: background-image 0.4s ease-in-out;
-            background-color: #0f172a;
+            background-color: var(--bg);
             -webkit-font-smoothing: antialiased;
-            -webkit-tap-highlight-color: transparent;
         }
         @media (max-width: 768px) {
             body {
@@ -55,65 +65,209 @@
             }
         }
 
-        /* پس‌زمینه شناور و عناصر متحرک */
+        /* پس‌زمینه و حباب‌های بازار پلانس */
         .ambient-layer {
             position: fixed;
             inset: 0;
             pointer-events: none;
             z-index: 0;
             overflow: hidden;
+            background: radial-gradient(90% 60% at 80% 0, #231049, var(--bg) 70%);
+            transform: translateZ(0);
         }
-        .floating-orb {
+        .o {
             position: absolute;
-            border-radius: 9999px;
-            filter: blur(55px);
-            opacity: 0.24;
-            animation: floatDrift 12s ease-in-out infinite alternate;
+            border-radius: 50%;
+            will-change: transform;
+            transform: translate3d(0, 0, 0);
         }
-        .orb-1 {
-            width: 280px;
-            height: 280px;
-            top: 8%;
-            right: 8%;
-            background: #38bdf8;
+        .o1 {
+            width: 65vmax;
+            height: 65vmax;
+            background: radial-gradient(circle, rgba(138,92,255,.32) 0%, rgba(138,92,255,0) 68%);
+            top: -25vmax;
+            left: -15vmax;
+            animation: m1 24s ease-in-out infinite alternate;
         }
-        .orb-2 {
-            width: 320px;
-            height: 320px;
-            bottom: 10%;
-            left: 10%;
-            background: #3b82f6;
-            animation-delay: -4s;
+        .o2 {
+            width: 55vmax;
+            height: 55vmax;
+            background: radial-gradient(circle, rgba(255,122,26,.22) 0%, rgba(255,122,26,0) 68%);
+            bottom: -18vmax;
+            right: -12vmax;
+            animation: m2 29s ease-in-out infinite alternate;
         }
-        .orb-3 {
-            width: 220px;
-            height: 220px;
-            top: 52%;
-            right: 45%;
-            background: #10b981;
-            opacity: 0.14;
-            animation-delay: -7s;
+        .o3 {
+            width: 42vmax;
+            height: 42vmax;
+            background: radial-gradient(circle, rgba(46,230,197,.14) 0%, rgba(46,230,197,0) 68%);
+            top: 40%;
+            left: 35%;
+            animation: m1 33s ease-in-out infinite alternate-reverse;
         }
-        .floating-glyph {
+        @keyframes m1 {
+            to { transform: translate3d(16vmax, 14vmax, 0) scale(1.2); }
+        }
+        @keyframes m2 {
+            to { transform: translate3d(-18vmax, -12vmax, 0) scale(.85); }
+        }
+        .bub {
             position: absolute;
-            font-size: 1.5rem;
-            opacity: 0.14;
-            animation: floatGlyph 9s ease-in-out infinite;
-            user-select: none;
+            bottom: -60px;
+            width: var(--s);
+            height: var(--s);
+            border-radius: 50% 50% 50% 8px;
+            border: 2px solid var(--c);
+            opacity: .32;
+            left: var(--x);
+            will-change: transform;
+            animation: rise var(--d) linear infinite;
+            animation-delay: var(--l);
         }
-        .glyph-1 { top: 18%; left: 16%; animation-delay: 0s; }
-        .glyph-2 { top: 68%; right: 14%; animation-delay: -2.5s; }
-        .glyph-3 { bottom: 18%; left: 26%; animation-delay: -5s; }
-        .glyph-4 { top: 34%; right: 24%; animation-delay: -7s; }
+        @keyframes rise {
+            from { transform: translate3d(0, 0, 0) rotate(0deg); }
+            to { transform: translate3d(0, -115vh, 0) rotate(40deg); }
+        }
 
-        @keyframes floatDrift {
-            0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(-18px, 22px) scale(1.06); }
-            100% { transform: translate(16px, -16px) scale(0.96); }
+        /* کارت و بخش اطلاعات بازار پلانس */
+        .shokuh-info {
+            max-width: 900px;
+            margin: 10px auto 32px;
+            padding: 0 4px;
         }
-        @keyframes floatGlyph {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-16px) rotate(6deg); }
+        .shokuh-card {
+            position: relative;
+            border-radius: 26px;
+            padding: 24px 22px;
+            background: linear-gradient(160deg, #1f1c47d9, #0f0f2ee6);
+            border: 1px solid #ffffff1f;
+            box-shadow: 0 16px 40px #0000004d;
+            overflow: hidden;
+        }
+        .shokuh-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            inset-inline: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--or), var(--pk), var(--vi), var(--te));
+        }
+        .shokuh-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .shokuh-head h2 {
+            font-size: clamp(1.35rem, 3vw, 1.8rem);
+            font-weight: 900;
+            color: var(--ink);
+        }
+        .shokuh-slogan {
+            font-size: .92rem;
+            font-weight: 700;
+            color: var(--te);
+            background: #2ee6c514;
+            border: 1px solid #2ee6c538;
+            padding: 6px 14px;
+            border-radius: 999px;
+        }
+        .shokuh-rows {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .shokuh-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: #ffffff0a;
+            border: 1px solid #ffffff14;
+            transition: border-color .25s, background .25s;
+        }
+        .shokuh-item.copyable {
+            cursor: pointer;
+        }
+        .shokuh-item.copyable:hover {
+            background: #ffffff14;
+            border-color: var(--te);
+        }
+        .shokuh-item small {
+            display: block;
+            color: var(--mute);
+            font-size: .78rem;
+            margin-bottom: 2px;
+        }
+        .shokuh-item b {
+            display: block;
+            font-size: .98rem;
+            font-weight: 900;
+            color: var(--ink);
+        }
+        .shokuh-item b.ltr {
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: plaintext;
+        }
+        .shokuh-copy-tag {
+            flex: none;
+            font-size: .78rem;
+            font-weight: 700;
+            padding: 5px 11px;
+            border-radius: 10px;
+            background: #2ee6c51f;
+            color: var(--te);
+            border: 1px solid #2ee6c544;
+            transition: background .25s, color .25s;
+        }
+        .shokuh-item.copied .shokuh-copy-tag {
+            background: var(--or);
+            color: #1a0b00;
+            border-color: var(--or);
+        }
+        .shokuh-footer {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid #ffffff14;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .shokuh-note {
+            color: var(--mute);
+            font-size: .9rem;
+            font-weight: 700;
+        }
+        .shokuh-group-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: .98rem;
+            color: #fff;
+            background: linear-gradient(110deg, var(--vi), var(--pk), var(--or));
+            background-size: 200% 100%;
+            box-shadow: 0 8px 24px #ff3d8138;
+            transition: transform .3s var(--ease), background-position .4s ease;
+        }
+        .shokuh-group-btn:hover {
+            transform: translateY(-2px);
+            background-position: 100% 0;
+        }
+        @media (max-width: 820px) {
+            .shokuh-rows { grid-template-columns: 1fr; }
+            .shokuh-group-btn { width: 100%; }
         }
 
         .content-layer {
@@ -127,22 +281,22 @@
         }
         .neon-border:hover {
             box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
-            border-color: rgba(56, 189, 248, 0.45) !important;
+            border-color: rgba(46, 230, 197, 0.45) !important;
         }
         .glass-card {
-            background: rgba(15, 23, 42, 0.72);
+            background: rgba(15, 15, 46, 0.78);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.15);
             transform: translateZ(0);
         }
         .surface-panel {
-            background: #1e293b;
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: linear-gradient(170deg, #1f1d47, #0f0f2e);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
         }
         .surface-inset {
-            background: #0f172a;
+            background: rgba(11, 12, 30, 0.85);
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
         .no-scrollbar::-webkit-scrollbar {
@@ -182,51 +336,48 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-sky-500 selection:text-slate-950 relative">
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-[#ff7a1a] selection:text-[#1a0b00] relative">
 
-    <!-- FLOATING AMBIENT BACKGROUND -->
+    <!-- FLOATING AMBIENT BACKGROUND (بازار پلانس) -->
     <div class="ambient-layer" aria-hidden="true">
-        <div class="floating-orb orb-1"></div>
-        <div class="floating-orb orb-2"></div>
-        <div class="floating-orb orb-3"></div>
-        <div class="floating-glyph glyph-1">📢</div>
-        <div class="floating-glyph glyph-2">👥</div>
-        <div class="floating-glyph glyph-3">🛒</div>
-        <div class="floating-glyph glyph-4">✨</div>
+        <div class="o o1"></div>
+        <div class="o o2"></div>
+        <div class="o o3"></div>
+        <div id="bubs"></div>
     </div>
 
     <!-- FLOATING SUPPORT BUTTON -->
-    <button onclick="goToSupportPage()" class="fixed bottom-6 right-6 z-50 bg-[#0f172a]/90 hover:bg-[#1e293b] text-[#f8fafc] font-bold px-5 py-3.5 rounded-[18px] shadow-[0_10px_25px_rgba(0,0,0,0.45)] flex items-center gap-2.5 transition-all duration-200 active:scale-95 border border-white/15 backdrop-blur-md">
+    <button onclick="goToSupportPage()" class="fixed bottom-6 right-6 z-50 bg-[#0b0c1e]/90 hover:bg-[#1f1c47] text-[#f3f1ff] font-bold px-5 py-3.5 rounded-[18px] shadow-[0_10px_25px_rgba(0,0,0,0.45)] flex items-center gap-2.5 transition-all duration-200 active:scale-95 border border-white/15 backdrop-blur-md">
         <span class="text-lg">🎧</span>
-        <span class="text-sm text-[#38bdf8]">پشتیبانی</span>
+        <span class="text-sm text-[#2ee6c5]">پشتیبانی</span>
     </button>
 
     <!-- NOTIFICATION TOAST -->
     <div id="notification-toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-sm w-11/12">
-        <div class="surface-inset border border-[#10b981]/50 text-[#f8fafc] px-4 py-3 rounded-[16px] shadow-[0_12px_30px_rgba(0,0,0,0.55)] flex items-center gap-3">
-            <div class="w-9 h-9 rounded-[10px] bg-[#10b981]/20 flex items-center justify-center text-[#10b981] text-base font-bold flex-shrink-0">
+        <div class="surface-inset border border-[#2ee6c5]/50 text-[#f3f1ff] px-4 py-3 rounded-[16px] shadow-[0_12px_30px_rgba(0,0,0,0.55)] flex items-center gap-3">
+            <div class="w-9 h-9 rounded-[10px] bg-[#2ee6c5]/20 flex items-center justify-center text-[#2ee6c5] text-base font-bold flex-shrink-0">
                 ✓
             </div>
             <div class="flex-grow">
-                <h4 class="text-xs font-bold text-[#10b981]">اعلان فروشگاه</h4>
+                <h4 class="text-xs font-bold text-[#2ee6c5]">اعلان فروشگاه</h4>
                 <p id="toast-message" class="text-xs text-slate-200 mt-0.5 font-semibold">محصول با موفقیت به سبد خرید اضافه شد!</p>
             </div>
         </div>
     </div>
 
     <!-- HEADER NAVIGATION -->
-    <header class="content-layer sticky top-0 z-40 bg-[#0f172a]/90 backdrop-blur-md border-b border-white/10 px-4 py-3 shadow-xl">
+    <header class="content-layer sticky top-0 z-40 bg-[#0b0c1e]/90 backdrop-blur-md border-b border-white/10 px-4 py-3 shadow-xl">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <button onclick="handleProfileHeaderClick()" class="flex items-center gap-2 bg-white/[0.08] hover:bg-white/[0.14] text-[#f8fafc] border border-white/15 px-3.5 py-2 rounded-[14px] transition duration-200 active:scale-95 group">
-                    <div class="w-7 h-7 rounded-[8px] bg-[#38bdf8]/15 text-[#38bdf8] flex items-center justify-center text-sm">
+                <button onclick="handleProfileHeaderClick()" class="flex items-center gap-2 bg-white/[0.08] hover:bg-white/[0.14] text-[#f3f1ff] border border-white/15 px-3.5 py-2 rounded-[14px] transition duration-200 active:scale-95 group">
+                    <div class="w-7 h-7 rounded-[8px] bg-[#2ee6c5]/15 text-[#2ee6c5] flex items-center justify-center text-sm">
                         👤
                     </div>
                     <span id="user-display-name" class="text-xs sm:text-sm font-bold">حساب کاربری / ثبت نام</span>
                 </button>
             </div>
             <div class="flex items-center gap-3">
-                <span class="font-bold text-lg sm:text-xl text-[#38bdf8]">
+                <span class="font-bold text-lg sm:text-xl text-[#ff7a1a]">
                     مارول سیتی
                 </span>
             </div>
@@ -235,7 +386,7 @@
         <!-- TABS WITH TOP ICONS (HOME, GAP, CHANNEL ONLY) -->
         <div class="max-w-7xl mx-auto mt-3 pt-2.5 border-t border-white/10">
             <nav class="grid grid-cols-3 gap-2.5 max-w-xl mx-auto pb-1">
-                <button onclick="setActiveTab('home')" id="tab-home" class="tab-btn px-3 py-2.5 rounded-[16px] text-xs sm:text-sm font-bold whitespace-nowrap transition active:scale-95 flex flex-col items-center justify-center gap-1 bg-[#3b82f6] text-white shadow-[0_8px_20px_rgba(59,130,246,0.35)] border border-white/15">
+                <button onclick="setActiveTab('home')" id="tab-home" class="tab-btn px-3 py-2.5 rounded-[16px] text-xs sm:text-sm font-bold whitespace-nowrap transition active:scale-95 flex flex-col items-center justify-center gap-1 bg-gradient-to-l from-[#ff7a1a] to-[#ff3d81] text-white shadow-[0_8px_20px_rgba(255,61,129,0.35)] border border-white/15">
                     <span class="text-lg leading-none">🏠</span>
                     <span>صفحه اصلی</span>
                 </button>
@@ -253,19 +404,62 @@
 
     <!-- MAIN SECTION -->
     <main class="content-layer max-w-7xl mx-auto px-4 py-6 w-full flex-grow">
+        <!-- بخش اطلاعات بازار پلانس و ۲۴ ساعته پاسخگویی -->
+        <section class="shokuh-info" aria-label="اطلاعات بازار پلانس">
+            <div class="shokuh-card">
+                <div class="shokuh-head">
+                    <h2>اطلاعات بازار پلانس</h2>
+                    <span class="shokuh-slogan">سال‌ها اساده‌ایم برای روزهای بزرگتر</span>
+                </div>
+                <div class="shokuh-rows">
+                    <div class="shokuh-item copyable" data-copy="@BaZaR_PLaNs" role="button" tabindex="0">
+                        <div>
+                            <small>بازار پلانس</small>
+                            <b class="ltr">@BaZaR_PLaNs</b>
+                        </div>
+                        <span class="shokuh-copy-tag">کپی</span>
+                    </div>
+                    <div class="shokuh-item copyable" data-copy="@Mr_Shah_Amin" role="button" tabindex="0">
+                        <div>
+                            <small>ارتباط با مدیر</small>
+                            <b class="ltr">@Mr_Shah_Amin</b>
+                        </div>
+                        <span class="shokuh-copy-tag">کپی</span>
+                    </div>
+                    <div class="shokuh-item copyable" data-copy="09304386292" role="button" tabindex="0">
+                        <div>
+                            <small>پاسخگویی ۲۴ ساعته</small>
+                            <b class="ltr">09304386292</b>
+                        </div>
+                        <span class="shokuh-copy-tag">کپی</span>
+                    </div>
+                    <div class="shokuh-item">
+                        <div>
+                            <small>شعار مجموعه</small>
+                            <b>سال‌ها اساده‌ایم برای روزهای بزرگتر</b>
+                        </div>
+                    </div>
+                </div>
+                <div class="shokuh-footer">
+                    <span class="shokuh-note">سال‌ها اساده‌ایم برای روزهای بزرگتر</span>
+                    <a class="shokuh-group-btn" href="https://rubika.ir/joing/BAHBEAFJC0WNCJTFBICWXFPNQIMTWREA" target="_blank" rel="noopener noreferrer">ورود به گروه معاملاتی</a>
+                </div>
+            </div>
+        </section>
+
         <div class="flex items-center justify-between mb-6">
             <div>
-                <h1 id="page-title" class="text-2xl sm:text-3xl font-bold text-[#38bdf8] flex items-center gap-2.5">
-                    <span class="w-2.5 h-7 bg-[#38bdf8] rounded-full inline-block"></span>
+                <h1 id="page-title" class="text-2xl sm:text-3xl font-bold text-[#ff7a1a] flex items-center gap-2.5">
+                    <span class="w-2.5 h-7 bg-[#ff7a1a] rounded-full inline-block"></span>
                     محصولات آفر‌دار و ویژه
                 </h1>
-                <p id="page-subtitle" class="text-xs sm:text-sm text-[#94a3b8] mt-1">تخفیف‌های داغ و محدود تمامی بخش‌ها</p>
+                <p id="page-subtitle" class="text-xs sm:text-sm text-[#9a9cc4] mt-1">تخفیف‌های داغ و محدود تمامی بخش‌ها</p>
             </div>
             
-            <button onclick="toggleCartModal()" class="relative bg-[#10b981] hover:bg-[#059669] text-white font-bold px-4 py-2.5 rounded-[14px] shadow-[0_6px_16px_rgba(16,185,129,0.35)] flex items-center gap-2 transition active:scale-95">
+            <button onclick="toggleCartModal()" class="relative bg-[#2ee6c5] hover:bg-[#22c5a8] text-[#06221d] font-bold px-4 py-2.5 rounded-[14px] shadow-[0_6px_16px_rgba(46,230,197,0.35)] flex items-center gap-2 transition active:scale-95">
                 <span>🛒</span>
                 <span class="hidden sm:inline text-sm">سبد خرید</span>
-                <span id="cart-count" class="bg-[#0f172a] text-[#f8fafc] text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+                <span id="cart-count" class="bg-[#0b0c1e] text-[#f3f1ff] text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
             </button>
         </div>
 
@@ -273,13 +467,13 @@
     </main>
 
     <!-- FOOTER SECTION -->
-    <footer class="content-layer bg-[#0f172a]/90 backdrop-blur-md border-t border-white/10 mt-12 py-8 px-4">
+    <footer class="content-layer bg-[#0b0c1e]/90 backdrop-blur-md border-t border-white/10 mt-12 py-8 px-4">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
             <div class="surface-inset p-5 rounded-[16px] space-y-2.5">
-                <h3 class="text-base font-bold text-[#38bdf8] flex items-center gap-2">
+                <h3 class="text-base font-bold text-[#2ee6c5] flex items-center gap-2">
                     <span>ℹ️</span> درباره سایت ما
                 </h3>
-                <p id="footer-description" class="text-sm text-[#94a3b8] leading-relaxed max-w-md">
+                <p id="footer-description" class="text-sm text-[#9a9cc4] leading-relaxed max-w-md">
                     در حال بارگذاری توضیحات سایت...
                 </p>
             </div>
@@ -290,17 +484,17 @@
                         🎧
                     </div>
                     <div>
-                        <h4 class="font-bold text-[#f8fafc] text-base">پشتیبانی آنلاین مارول سیتی</h4>
-                        <p class="text-xs text-[#94a3b8] mt-1">پاسخگویی سریع در کانال و پشتیبانی</p>
+                        <h4 class="font-bold text-[#f3f1ff] text-base">پشتیبانی آنلاین مارول سیتی</h4>
+                        <p class="text-xs text-[#9a9cc4] mt-1">پاسخگویی سریع در کانال و پشتیبانی</p>
                     </div>
                 </div>
-                <a id="channel-link-btn" href="#" target="_blank" class="w-full sm:w-auto text-center bg-[#3b82f6] hover:bg-[#2563eb] text-white font-bold px-5 py-2.5 rounded-[12px] transition duration-200 active:scale-95 flex items-center justify-center gap-2">
+                <a id="channel-link-btn" href="#" target="_blank" class="w-full sm:w-auto text-center bg-gradient-to-l from-[#ff7a1a] to-[#ff3d81] hover:opacity-95 text-white font-bold px-5 py-2.5 rounded-[12px] transition duration-200 active:scale-95 flex items-center justify-center gap-2">
                     ورود به کانال
                 </a>
             </div>
         </div>
         
-        <div class="text-center text-xs text-[#94a3b8] mt-8 pt-4 border-t border-white/10">
+        <div class="text-center text-xs text-[#9a9cc4] mt-8 pt-4 border-t border-white/10">
             تمامی حقوق محفوظ است © ۲۰۲۶ | مارول سیتی
         </div>
     </footer>
@@ -311,17 +505,17 @@
             <div class="w-14 h-14 rounded-[16px] bg-white/[0.08] border border-white/15 mx-auto flex items-center justify-center text-2xl mb-4">
                 🔐
             </div>
-            <h3 class="text-xl font-bold text-[#38bdf8] mb-2">ورود / ثبت نام</h3>
-            <p id="auth-choice-msg" class="text-xs text-[#94a3b8] mb-6">لطفاً یکی از گزینه‌های زیر را انتخاب کنید:</p>
+            <h3 class="text-xl font-bold text-[#2ee6c5] mb-2">ورود / ثبت نام</h3>
+            <p id="auth-choice-msg" class="text-xs text-[#9a9cc4] mb-6">لطفاً یکی از گزینه‌های زیر را انتخاب کنید:</p>
 
             <div class="space-y-3">
-                <button onclick="showLoginForm()" class="w-full bg-[#3b82f6] hover:bg-[#2563eb] text-white font-bold py-3 rounded-[12px] text-sm transition active:scale-95">
+                <button onclick="showLoginForm()" class="w-full bg-[#8a5cff] hover:bg-[#7644f5] text-white font-bold py-3 rounded-[12px] text-sm transition active:scale-95">
                     ورود (با رمز عبور)
                 </button>
-                <button onclick="showRegisterForm()" class="w-full bg-white/[0.08] hover:bg-white/[0.14] text-[#f8fafc] border border-white/15 font-bold py-3 rounded-[12px] text-sm transition active:scale-95">
+                <button onclick="showRegisterForm()" class="w-full bg-white/[0.08] hover:bg-white/[0.14] text-[#f3f1ff] border border-white/15 font-bold py-3 rounded-[12px] text-sm transition active:scale-95">
                     ثبت نام (جدید)
                 </button>
-                <button onclick="closeAuthChoiceModal()" class="w-full bg-[#ef4444] hover:bg-[#dc2626] text-white font-bold py-2.5 rounded-[12px] text-xs transition active:scale-95">
+                <button onclick="closeAuthChoiceModal()" class="w-full bg-[#ff3d81] hover:bg-[#e1296b] text-white font-bold py-2.5 rounded-[12px] text-xs transition active:scale-95">
                     انصراف
                 </button>
             </div>
@@ -331,22 +525,22 @@
     <!-- FORM AUTH MODAL -->
     <div id="auth-form-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-[5px] hidden flex items-center justify-center p-4">
         <div class="surface-panel modal-pop w-full max-w-md rounded-[24px] p-6 relative">
-            <button onclick="closeAuthFormModal()" class="absolute top-4 left-4 bg-[#ef4444] hover:bg-[#dc2626] text-white text-sm font-bold w-9 h-9 rounded-[12px] flex items-center justify-center transition active:scale-95">
+            <button onclick="closeAuthFormModal()" class="absolute top-4 left-4 bg-[#ff3d81] hover:bg-[#e1296b] text-white text-sm font-bold w-9 h-9 rounded-[12px] flex items-center justify-center transition active:scale-95">
                 ✕
             </button>
-            <h3 id="auth-form-title" class="text-xl font-bold text-[#38bdf8] mb-4">ثبت نام</h3>
+            <h3 id="auth-form-title" class="text-xl font-bold text-[#2ee6c5] mb-4">ثبت نام</h3>
             <div id="auth-alert" class="hidden text-xs p-3 rounded-[12px] mb-4"></div>
             <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
                 <div>
                     <label class="block text-xs font-semibold text-[#cbd5e1] mb-1.5">نام کاربری (حروف انگلیسی، بیش از ۴ حرف)</label>
-                    <input type="text" id="auth-username" required dir="ltr" class="w-full bg-[#1e293b] border border-[#475569] focus:border-[#38bdf8] text-white text-sm rounded-[10px] px-3.5 py-2.5 outline-none transition">
+                    <input type="text" id="auth-username" required dir="ltr" class="w-full bg-[#0b0c1e]/90 border border-white/20 focus:border-[#2ee6c5] text-white text-sm rounded-[10px] px-3.5 py-2.5 outline-none transition">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-[#cbd5e1] mb-1.5">رمز عبور (بیش از ۴ حرف)</label>
-                    <input type="password" id="auth-password" required dir="ltr" class="w-full bg-[#1e293b] border border-[#475569] focus:border-[#38bdf8] text-white text-sm rounded-[10px] px-3.5 py-2.5 outline-none transition">
+                    <input type="password" id="auth-password" required dir="ltr" class="w-full bg-[#0b0c1e]/90 border border-white/20 focus:border-[#2ee6c5] text-white text-sm rounded-[10px] px-3.5 py-2.5 outline-none transition">
                 </div>
                 <div class="pt-2 flex gap-3">
-                    <button type="submit" id="auth-submit-btn" class="flex-1 bg-[#3b82f6] hover:bg-[#2563eb] text-white font-bold py-3 rounded-[12px] text-sm transition active:scale-95">
+                    <button type="submit" id="auth-submit-btn" class="flex-1 bg-[#8a5cff] hover:bg-[#7644f5] text-white font-bold py-3 rounded-[12px] text-sm transition active:scale-95">
                         تایید
                     </button>
                     <button type="button" onclick="closeAuthFormModal()" class="w-1/3 bg-[#475569] hover:bg-[#334155] text-white font-bold py-3 rounded-[12px] text-sm transition active:scale-95">
@@ -360,7 +554,7 @@
     <!-- PROFILE MANAGEMENT MODAL -->
     <div id="profile-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-[5px] hidden flex items-center justify-center p-4">
         <div class="surface-panel modal-pop w-full max-w-md rounded-[24px] p-6 relative">
-            <button onclick="toggleProfileModal()" class="absolute top-4 left-4 bg-[#ef4444] hover:bg-[#dc2626] text-white text-sm font-bold w-9 h-9 rounded-[12px] flex items-center justify-center transition active:scale-95">
+            <button onclick="toggleProfileModal()" class="absolute top-4 left-4 bg-[#ff3d81] hover:bg-[#e1296b] text-white text-sm font-bold w-9 h-9 rounded-[12px] flex items-center justify-center transition active:scale-95">
                 ✕
             </button>
             <div class="flex items-center gap-3 mb-6">
@@ -368,25 +562,25 @@
                     👤
                 </div>
                 <div>
-                    <h3 class="text-xl font-bold text-[#38bdf8]">مدیریت حساب کاربری</h3>
-                    <p class="text-xs text-[#94a3b8]">مشاهده و ویرایش مشخصات اکانت</p>
+                    <h3 class="text-xl font-bold text-[#2ee6c5]">مدیریت حساب کاربری</h3>
+                    <p class="text-xs text-[#9a9cc4]">مشاهده و ویرایش مشخصات اکانت</p>
                 </div>
             </div>
             <div id="profile-alert" class="hidden text-xs p-3 rounded-[12px] mb-4"></div>
             <form onsubmit="handleProfileUpdate(event)" class="space-y-4">
                 <div>
                     <label class="block text-xs font-semibold text-[#cbd5e1] mb-1.5">نام کاربری جدید</label>
-                    <input type="text" id="edit-username" required dir="ltr" class="w-full bg-[#1e293b] border border-[#475569] focus:border-[#38bdf8] text-white text-sm rounded-[10px] px-3.5 py-2.5 outline-none transition">
+                    <input type="text" id="edit-username" required dir="ltr" class="w-full bg-[#0b0c1e]/90 border border-white/20 focus:border-[#2ee6c5] text-white text-sm rounded-[10px] px-3.5 py-2.5 outline-none transition">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-[#cbd5e1] mb-1.5">رمز عبور جدید</label>
-                    <input type="text" id="edit-password" required dir="ltr" class="w-full bg-[#1e293b] border border-[#475569] focus:border-[#38bdf8] text-white text-sm rounded-[10px] px-3.5 py-2.5 outline-none transition">
+                    <input type="text" id="edit-password" required dir="ltr" class="w-full bg-[#0b0c1e]/90 border border-white/20 focus:border-[#2ee6c5] text-white text-sm rounded-[10px] px-3.5 py-2.5 outline-none transition">
                 </div>
                 <div class="pt-2 flex gap-3">
-                    <button type="submit" class="flex-1 bg-[#3b82f6] hover:bg-[#2563eb] text-white font-bold py-2.5 rounded-[12px] text-sm transition active:scale-95">
+                    <button type="submit" class="flex-1 bg-[#8a5cff] hover:bg-[#7644f5] text-white font-bold py-2.5 rounded-[12px] text-sm transition active:scale-95">
                         ذخیره تغییرات
                     </button>
-                    <button type="button" onclick="logoutUser()" class="bg-[#ef4444]/20 text-[#f87171] hover:bg-[#ef4444] hover:text-white font-bold px-4 py-2.5 rounded-[12px] text-sm transition active:scale-95">
+                    <button type="button" onclick="logoutUser()" class="bg-[#ff3d81]/20 text-[#ff3d81] hover:bg-[#ff3d81] hover:text-white font-bold px-4 py-2.5 rounded-[12px] text-sm transition active:scale-95">
                         خروج
                     </button>
                 </div>
@@ -397,7 +591,7 @@
     <!-- PRODUCT DETAILS MODAL -->
     <div id="product-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-[5px] hidden flex items-center justify-center p-4">
         <div class="surface-panel modal-pop w-full max-w-lg rounded-[24px] p-6 relative max-h-[90vh] overflow-y-auto">
-            <button onclick="toggleProductModal()" class="absolute top-4 left-4 bg-[#ef4444] hover:bg-[#dc2626] text-white text-sm font-bold w-9 h-9 rounded-[12px] flex items-center justify-center z-10 transition active:scale-95">
+            <button onclick="toggleProductModal()" class="absolute top-4 left-4 bg-[#ff3d81] hover:bg-[#e1296b] text-white text-sm font-bold w-9 h-9 rounded-[12px] flex items-center justify-center z-10 transition active:scale-95">
                 ✕
             </button>
             <div id="modal-content"></div>
@@ -406,14 +600,14 @@
 
     <!-- IMAGE LIGHTBOX / ZOOM MODAL -->
     <div id="image-lightbox-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-[5px] hidden flex flex-col items-center justify-center p-4">
-        <button onclick="closeLightbox()" class="absolute top-6 left-6 bg-[#ef4444] hover:bg-[#dc2626] text-white text-sm font-bold w-10 h-10 rounded-[12px] flex items-center justify-center z-10 transition active:scale-95">
+        <button onclick="closeLightbox()" class="absolute top-6 left-6 bg-[#ff3d81] hover:bg-[#e1296b] text-white text-sm font-bold w-10 h-10 rounded-[12px] flex items-center justify-center z-10 transition active:scale-95">
             ✕
         </button>
         <div class="max-w-4xl max-h-[75vh] flex items-center justify-center overflow-hidden">
             <img id="lightbox-img" src="" class="max-w-full max-h-[70vh] object-contain rounded-[16px] border border-white/15 shadow-2xl" alt="تصویر بزرگ شده">
         </div>
         <div class="mt-6">
-            <a id="lightbox-download-btn" href="" download="marvel-image.jpg" class="bg-[#3b82f6] hover:bg-[#2563eb] text-white font-bold px-6 py-3 rounded-[12px] shadow-lg flex items-center gap-2 transition active:scale-95">
+            <a id="lightbox-download-btn" href="" download="marvel-image.jpg" class="bg-[#8a5cff] hover:bg-[#7644f5] text-white font-bold px-6 py-3 rounded-[12px] shadow-lg flex items-center gap-2 transition active:scale-95">
                 <span>⬇️</span> دانلود عکس
             </a>
         </div>
@@ -422,24 +616,24 @@
     <!-- SHOPPING CART MODAL -->
     <div id="cart-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-[5px] hidden flex items-center justify-center p-4">
         <div class="surface-panel modal-pop w-full max-w-lg rounded-[24px] p-6 relative flex flex-col max-h-[85vh]">
-            <button onclick="toggleCartModal()" class="absolute top-4 left-4 bg-[#ef4444] hover:bg-[#dc2626] text-white text-sm font-bold w-9 h-9 rounded-[12px] flex items-center justify-center transition active:scale-95">
+            <button onclick="toggleCartModal()" class="absolute top-4 left-4 bg-[#ff3d81] hover:bg-[#e1296b] text-white text-sm font-bold w-9 h-9 rounded-[12px] flex items-center justify-center transition active:scale-95">
                 ✕
             </button>
             <div class="flex items-center gap-3 mb-4">
                 <div class="w-10 h-10 rounded-[12px] bg-white/[0.08] border border-white/15 flex items-center justify-center text-xl">
                     🛒
                 </div>
-                <h3 class="text-xl font-bold text-[#38bdf8]">سبد خرید شما</h3>
+                <h3 class="text-xl font-bold text-[#2ee6c5]">سبد خرید شما</h3>
             </div>
             <div id="cart-items" class="flex-grow overflow-y-auto space-y-3 my-3 pr-1">
-                <p class="text-center text-[#94a3b8] py-8 text-sm">سبد خرید شما خالی است.</p>
+                <p class="text-center text-[#9a9cc4] py-8 text-sm">سبد خرید شما خالی است.</p>
             </div>
             <div class="pt-4 border-t border-white/10 space-y-3">
                 <div class="flex justify-between items-center text-sm font-bold text-slate-200">
                     <span>مبلغ قابل پرداخت:</span>
-                    <span id="cart-total-price" class="text-lg text-[#10b981]">۰ تومان</span>
+                    <span id="cart-total-price" class="text-lg text-[#2ee6c5]">۰ تومان</span>
                 </div>
-                <button onclick="finalizeOrder()" class="w-full bg-[#10b981] hover:bg-[#059669] text-white font-bold py-3 rounded-[12px] text-base transition active:scale-95 shadow-[0_6px_16px_rgba(16,185,129,0.3)]">
+                <button onclick="finalizeOrder()" class="w-full bg-[#2ee6c5] hover:bg-[#22c5a8] text-[#06221d] font-bold py-3 rounded-[12px] text-base transition active:scale-95 shadow-[0_6px_16px_rgba(46,230,197,0.3)]">
                     ثبت نهایی سفارش
                 </button>
             </div>
@@ -460,6 +654,49 @@
         let currentAuthMode = 'login';
         let cart = [];
         let toastTimeout = null;
+
+        // حباب‌های پس‌زمینه بازار پلانس
+        const bubsContainer = document.getElementById('bubs');
+        if (bubsContainer) {
+            bubsContainer.innerHTML = Array.from({length: 9}, (_, i) => `<i class="bub" style="--s:${20+Math.random()*32}px;--x:${Math.random()*95}%;--c:${['#ff7a1a','#2ee6c5','#8a5cff','#ff3d81'][i%4]};--d:${16+Math.random()*18}s;--l:${-Math.random()*30}s"></i>`).join('');
+        }
+
+        async function copyPlain(val) {
+            try {
+                await navigator.clipboard.writeText(val);
+            } catch (_) {
+                const a = document.createElement('textarea');
+                a.value = val;
+                document.body.appendChild(a);
+                a.select();
+                document.execCommand('copy');
+                a.remove();
+            }
+        }
+
+        // کپی اطلاعات بازار پلانس با کلیک روی هر آیتم
+        document.querySelectorAll('.shokuh-item.copyable').forEach(el => {
+            const triggerCopy = async () => {
+                const val = el.getAttribute('data-copy') || '';
+                const tag = el.querySelector('.shokuh-copy-tag');
+                await copyPlain(val);
+                el.classList.add('copied');
+                if (tag) tag.textContent = 'کپی شد ✓';
+                showNotificationToast('کپی شد');
+                clearTimeout(el._cpTimer);
+                el._cpTimer = setTimeout(() => {
+                    el.classList.remove('copied');
+                    if (tag) tag.textContent = 'کپی';
+                }, 1500);
+            };
+            el.addEventListener('click', triggerCopy);
+            el.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    triggerCopy();
+                }
+            });
+        });
 
         function goToSupportPage() {
             if (!currentUser) {
@@ -610,7 +847,7 @@
 
         function showAuthAlert(msg, isError = true) {
             const el = document.getElementById('auth-alert');
-            el.className = `text-xs p-3 rounded-[12px] mb-4 ${isError ? 'bg-[#ef4444]/20 text-[#f87171]' : 'bg-[#10b981]/20 text-[#34d399]'}`;
+            el.className = `text-xs p-3 rounded-[12px] mb-4 ${isError ? 'bg-[#ff3d81]/20 text-[#ff3d81]' : 'bg-[#2ee6c5]/20 text-[#2ee6c5]'}`;
             el.innerText = msg;
             el.classList.remove('hidden');
         }
@@ -673,7 +910,7 @@
                 });
                 const data = await res.json();
                 if (!res.ok) {
-                    pAlert.className = "text-xs p-3 rounded-[12px] mb-4 bg-[#ef4444]/20 text-[#f87171]";
+                    pAlert.className = "text-xs p-3 rounded-[12px] mb-4 bg-[#ff3d81]/20 text-[#ff3d81]";
                     pAlert.innerText = data.message || "خطا در به‌روزرسانی";
                     pAlert.classList.remove('hidden');
                     return;
@@ -681,11 +918,11 @@
                 currentUser = data.user;
                 localStorage.setItem('app_user', JSON.stringify(currentUser));
                 updateUserUI();
-                pAlert.className = "text-xs p-3 rounded-[12px] mb-4 bg-[#10b981]/20 text-[#34d399]";
+                pAlert.className = "text-xs p-3 rounded-[12px] mb-4 bg-[#2ee6c5]/20 text-[#2ee6c5]";
                 pAlert.innerText = "اطلاعات با موفقیت ویرایش شد.";
                 pAlert.classList.remove('hidden');
             } catch (err) {
-                pAlert.className = "text-xs p-3 rounded-[12px] mb-4 bg-[#ef4444]/20 text-[#f87171]";
+                pAlert.className = "text-xs p-3 rounded-[12px] mb-4 bg-[#ff3d81]/20 text-[#ff3d81]";
                 pAlert.innerText = "خطا در برقراری ارتباط با سرور.";
                 pAlert.classList.remove('hidden');
             }
@@ -741,7 +978,7 @@
             const cartItemsContainer = document.getElementById('cart-items');
             
             if (cart.length === 0) {
-                cartItemsContainer.innerHTML = `<p class="text-center text-[#94a3b8] py-8 text-sm">سبد خرید شما خالی است.</p>`;
+                cartItemsContainer.innerHTML = `<p class="text-center text-[#9a9cc4] py-8 text-sm">سبد خرید شما خالی است.</p>`;
                 document.getElementById('cart-total-price').innerText = "۰ تومان";
                 return;
             }
@@ -757,13 +994,13 @@
 
                 itemDiv.innerHTML = `
                     <div class="flex items-center gap-3">
-                        <img src="${item.mainImg || ''}" class="w-12 h-12 object-cover rounded-[10px]" onerror="this.src='https://placehold.co/100x100/0f172a/38bdf8?text=Product'">
+                        <img src="${item.mainImg || ''}" class="w-12 h-12 object-cover rounded-[10px]" onerror="this.src='https://placehold.co/100x100/0b0c1e/2ee6c5?text=Product'">
                         <div>
-                            <h4 class="text-sm font-bold text-[#f8fafc]">${item.name || ''}</h4>
-                            <p class="text-xs text-[#10b981] font-bold">${formatPrice(rawPrice)} تومان</p>
+                            <h4 class="text-sm font-bold text-[#f3f1ff]">${item.name || ''}</h4>
+                            <p class="text-xs text-[#2ee6c5] font-bold">${formatPrice(rawPrice)} تومان</p>
                         </div>
                     </div>
-                    <button onclick="removeFromCart(${index})" class="bg-[#ef4444]/20 text-[#f87171] hover:bg-[#ef4444] hover:text-white text-sm w-9 h-9 rounded-[10px] flex items-center justify-center transition active:scale-95">
+                    <button onclick="removeFromCart(${index})" class="bg-[#ff3d81]/20 text-[#ff3d81] hover:bg-[#ff3d81] hover:text-white text-sm w-9 h-9 rounded-[10px] flex items-center justify-center transition active:scale-95">
                         🗑️
                     </button>
                 `;
@@ -795,7 +1032,7 @@
                 renderProducts();
             } catch (error) {
                 document.getElementById('products-container').innerHTML = `
-                    <div class="col-span-full text-center py-12 text-[#f87171]">
+                    <div class="col-span-full text-center py-12 text-[#ff3d81]">
                         <div class="text-4xl mb-3">⚠️</div>
                         <p>خطا در برقراری ارتباط با سرور.</p>
                     </div>
@@ -805,7 +1042,7 @@
 
         function updateBackground(tab) {
             const bgImage = tabBackgrounds[tab] || tabBackgrounds['home'];
-            document.body.style.backgroundImage = `linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 41, 59, 0.88) 100%), url('${bgImage}')`;
+            document.body.style.backgroundImage = `linear-gradient(135deg, rgba(11, 12, 30, 0.88) 0%, rgba(35, 16, 73, 0.82) 100%), url('${bgImage}')`;
         }
 
         function renderProducts() {
@@ -836,7 +1073,7 @@
 
             if (productKeys.length === 0) {
                 container.innerHTML = `
-                    <div class="col-span-full text-center py-12 text-[#94a3b8]">
+                    <div class="col-span-full text-center py-12 text-[#9a9cc4]">
                         <div class="text-4xl mb-3">📦</div>
                         <p>هیچ محصولی در این بخش یافت نشد.</p>
                     </div>
@@ -854,34 +1091,34 @@
                 if (currentTab === 'home') {
                     priceHTML = `
                         <div class="flex items-center gap-2">
-                            <span class="text-xs text-[#94a3b8] line-through">${formatPrice(product.priceMain)} تومان</span>
-                            <span class="text-lg sm:text-xl font-bold text-[#10b981]">${formatPrice(product.priceDiscount)} تومان</span>
+                            <span class="text-xs text-[#9a9cc4] line-through">${formatPrice(product.priceMain)} تومان</span>
+                            <span class="text-lg sm:text-xl font-bold text-[#2ee6c5]">${formatPrice(product.priceDiscount)} تومان</span>
                         </div>
                     `;
                 } else {
                     priceHTML = `
                         <div class="flex items-center gap-2">
-                            <span class="text-sm sm:text-base font-bold text-[#10b981]">${formatPrice(product.priceSingle)} تومان</span>
+                            <span class="text-sm sm:text-base font-bold text-[#2ee6c5]">${formatPrice(product.priceSingle)} تومان</span>
                         </div>
                     `;
                 }
 
                 card.innerHTML = `
                     <div>
-                        <div class="relative h-44 sm:h-48 overflow-hidden bg-[#0f172a]">
-                            <img src="${product.mainImg || ''}" alt="${product.name || ''}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/0f172a/38bdf8?text=Marvel+City'">
-                            ${product.tag ? `<span class="absolute top-2.5 right-2.5 bg-[#0f172a]/90 text-[#38bdf8] border border-white/15 text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-[10px]">${product.tag}</span>` : ''}
+                        <div class="relative h-44 sm:h-48 overflow-hidden bg-[#0b0c1e]">
+                            <img src="${product.mainImg || ''}" alt="${product.name || ''}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/0b0c1e/2ee6c5?text=Marvel+City'">
+                            ${product.tag ? `<span class="absolute top-2.5 right-2.5 bg-[#0b0c1e]/90 text-[#2ee6c5] border border-white/15 text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-[10px]">${product.tag}</span>` : ''}
                         </div>
                         <div class="p-4 sm:p-5">
-                            <h3 class="font-bold text-base sm:text-lg text-[#f8fafc] mb-2">${product.name || 'بدون نام'}</h3>
+                            <h3 class="font-bold text-base sm:text-lg text-[#f3f1ff] mb-2">${product.name || 'بدون نام'}</h3>
                             ${priceHTML}
                         </div>
                     </div>
                     <div class="p-4 sm:p-5 pt-0 flex gap-2">
-                        <button onclick="event.stopPropagation(); addToCart(${JSON.stringify(product).replace(/"/g, '&quot;')})" class="flex-1 bg-white/[0.08] hover:bg-white/[0.15] text-[#f8fafc] border border-white/15 font-bold py-2.5 rounded-[12px] text-xs sm:text-sm flex items-center justify-center gap-1 transition active:scale-95">
+                        <button onclick="event.stopPropagation(); addToCart(${JSON.stringify(product).replace(/"/g, '&quot;')})" class="flex-1 bg-white/[0.08] hover:bg-white/[0.15] text-[#f3f1ff] border border-white/15 font-bold py-2.5 rounded-[12px] text-xs sm:text-sm flex items-center justify-center gap-1 transition active:scale-95">
                             <span>🛒</span> افزودن
                         </button>
-                        <button onclick="event.stopPropagation(); requireAuthAction(() => { addToCart(${JSON.stringify(product).replace(/"/g, '&quot;')}); toggleCartModal(); })" class="flex-1 bg-[#3b82f6] hover:bg-[#2563eb] text-white font-bold py-2.5 rounded-[12px] text-xs sm:text-sm flex items-center justify-center gap-1 transition active:scale-95">
+                        <button onclick="event.stopPropagation(); requireAuthAction(() => { addToCart(${JSON.stringify(product).replace(/"/g, '&quot;')}); toggleCartModal(); })" class="flex-1 bg-[#8a5cff] hover:bg-[#7644f5] text-white font-bold py-2.5 rounded-[12px] text-xs sm:text-sm flex items-center justify-center gap-1 transition active:scale-95">
                             ثبت سفارش
                         </button>
                     </div>
@@ -896,7 +1133,7 @@
             if (product.extraImgs) {
                 const imgsArray = Array.isArray(product.extraImgs) ? product.extraImgs : Object.values(product.extraImgs);
                 if (imgsArray.length > 0) {
-                    let slides = imgsArray.map(img => `<img src="${img}" onclick="openLightbox('${img}')" class="w-36 h-24 object-cover rounded-[10px] border border-white/15 flex-shrink-0 cursor-pointer hover:opacity-80 transition" onerror="this.src='https://placehold.co/200x150/0f172a/38bdf8?text=Marvel+City'">`).join('');
+                    let slides = imgsArray.map(img => `<img src="${img}" onclick="openLightbox('${img}')" class="w-36 h-24 object-cover rounded-[10px] border border-white/15 flex-shrink-0 cursor-pointer hover:opacity-80 transition" onerror="this.src='https://placehold.co/200x150/0b0c1e/2ee6c5?text=Marvel+City'">`).join('');
                     extraImagesHTML = `
                         <div class="mt-4">
                             <label class="block text-xs font-semibold text-[#cbd5e1] mb-2">تصاویر بیشتر (اسکرول دستی افقی)</label>
@@ -912,49 +1149,49 @@
             if (currentTab === 'home') {
                 priceDisplayHTML = `
                     <div class="flex items-center gap-3">
-                        <span class="text-sm text-[#94a3b8] line-through">${formatPrice(product.priceMain)} تومان</span>
-                        <span class="text-xl font-bold text-[#10b981]">${formatPrice(product.priceDiscount)} تومان</span>
+                        <span class="text-sm text-[#9a9cc4] line-through">${formatPrice(product.priceMain)} تومان</span>
+                        <span class="text-xl font-bold text-[#2ee6c5]">${formatPrice(product.priceDiscount)} تومان</span>
                     </div>
                 `;
             } else {
                 priceDisplayHTML = `
-                    <span class="text-lg font-bold text-[#10b981]">${formatPrice(product.priceSingle)} تومان</span>
+                    <span class="text-lg font-bold text-[#2ee6c5]">${formatPrice(product.priceSingle)} تومان</span>
                 `;
             }
 
             modalContent.innerHTML = `
                 <div class="space-y-4">
-                    <div class="relative h-56 rounded-[16px] overflow-hidden border border-white/10 bg-[#0f172a] cursor-pointer group" onclick="openLightbox('${product.mainImg || ''}')">
-                        <img src="${product.mainImg || ''}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/600x400/0f172a/38bdf8?text=Marvel+City'">
+                    <div class="relative h-56 rounded-[16px] overflow-hidden border border-white/10 bg-[#0b0c1e] cursor-pointer group" onclick="openLightbox('${product.mainImg || ''}')">
+                        <img src="${product.mainImg || ''}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/600x400/0b0c1e/2ee6c5?text=Marvel+City'">
                         <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-sm gap-2 font-bold">
                             <span>🔍</span> بزرگنمایی تصویر
                         </div>
-                        ${product.tag ? `<span class="absolute top-3 right-3 bg-[#0f172a]/90 text-[#38bdf8] border border-white/15 text-xs font-bold px-3 py-1 rounded-[10px]">${product.tag}</span>` : ''}
+                        ${product.tag ? `<span class="absolute top-3 right-3 bg-[#0b0c1e]/90 text-[#2ee6c5] border border-white/15 text-xs font-bold px-3 py-1 rounded-[10px]">${product.tag}</span>` : ''}
                     </div>
                     <div>
-                        <h2 class="text-xl font-bold text-[#f8fafc] mb-2">${product.name || ''}</h2>
+                        <h2 class="text-xl font-bold text-[#f3f1ff] mb-2">${product.name || ''}</h2>
                         ${priceDisplayHTML}
                     </div>
                     ${extraImagesHTML}
                     <div>
                         <label class="block text-xs font-semibold text-[#cbd5e1] mb-1">توضیحات</label>
-                        <p class="text-sm text-[#94a3b8] surface-inset p-3 rounded-[12px] leading-relaxed">${product.desc || 'توضیحاتی موجود نیست.'}</p>
+                        <p class="text-sm text-[#9a9cc4] surface-inset p-3 rounded-[12px] leading-relaxed">${product.desc || 'توضیحاتی موجود نیست.'}</p>
                     </div>
                     <div class="surface-inset p-4 rounded-[12px] space-y-2">
                         <div class="flex justify-between text-xs sm:text-sm">
-                            <span class="text-[#94a3b8]">شماره کارت:</span>
-                            <span class="text-[#f8fafc] font-mono font-bold">${product.cardNum || 'مشخص نشده'}</span>
+                            <span class="text-[#9a9cc4]">شماره کارت:</span>
+                            <span class="text-[#f3f1ff] font-mono font-bold">${product.cardNum || 'مشخص نشده'}</span>
                         </div>
                         <div class="flex justify-between text-xs sm:text-sm">
-                            <span class="text-[#94a3b8]">صاحب کارت:</span>
-                            <span class="text-[#f8fafc] font-bold">${product.cardName || 'مشخص نشده'}</span>
+                            <span class="text-[#9a9cc4]">صاحب کارت:</span>
+                            <span class="text-[#f3f1ff] font-bold">${product.cardName || 'مشخص نشده'}</span>
                         </div>
                     </div>
                     <div class="flex gap-3 pt-2">
-                        <button id="modal-add-btn" class="flex-1 bg-white/[0.08] hover:bg-white/[0.15] text-[#f8fafc] border border-white/15 font-bold py-3 rounded-[12px] text-sm flex items-center justify-center gap-2 transition active:scale-95">
+                        <button id="modal-add-btn" class="flex-1 bg-white/[0.08] hover:bg-white/[0.15] text-[#f3f1ff] border border-white/15 font-bold py-3 rounded-[12px] text-sm flex items-center justify-center gap-2 transition active:scale-95">
                             <span>🛒</span> افزودن به سبد خرید
                         </button>
-                        <button id="modal-order-btn" class="flex-1 bg-[#3b82f6] hover:bg-[#2563eb] text-white font-bold py-3 rounded-[12px] text-sm flex items-center justify-center gap-2 transition active:scale-95">
+                        <button id="modal-order-btn" class="flex-1 bg-[#8a5cff] hover:bg-[#7644f5] text-white font-bold py-3 rounded-[12px] text-sm flex items-center justify-center gap-2 transition active:scale-95">
                             ثبت سفارش
                         </button>
                     </div>
@@ -995,7 +1232,7 @@
             });
             const activeBtn = document.getElementById(`tab-${tab}`);
             if (activeBtn) {
-                activeBtn.className = "tab-btn px-3 py-2.5 rounded-[16px] text-xs sm:text-sm font-bold whitespace-nowrap transition active:scale-95 flex flex-col items-center justify-center gap-1 bg-[#3b82f6] text-white shadow-[0_8px_20px_rgba(59,130,246,0.35)] border border-white/15";
+                activeBtn.className = "tab-btn px-3 py-2.5 rounded-[16px] text-xs sm:text-sm font-bold whitespace-nowrap transition active:scale-95 flex flex-col items-center justify-center gap-1 bg-gradient-to-l from-[#ff7a1a] to-[#ff3d81] text-white shadow-[0_8px_20px_rgba(255,61,129,0.35)] border border-white/15";
             }
 
             const pageTitle = document.getElementById('page-title');
@@ -1003,15 +1240,15 @@
             const container = document.getElementById('products-container');
 
             if (tab === 'home') {
-                pageTitle.innerHTML = `<span class="w-2.5 h-7 bg-[#38bdf8] rounded-full inline-block"></span> محصولات آفر‌دار و ویژه`;
+                pageTitle.innerHTML = `<span class="w-2.5 h-7 bg-[#ff7a1a] rounded-full inline-block"></span> محصولات آفر‌دار و ویژه`;
                 pageSubtitle.innerText = "تخفیف‌های داغ و محدود تمامی بخش‌ها";
                 container.className = "grid grid-cols-1 gap-4 sm:gap-6 animate-fade-in";
             } else if (tab === 'gap') {
-                pageTitle.innerHTML = `<span class="w-2.5 h-7 bg-[#38bdf8] rounded-full inline-block"></span> 👥 خدمات گپ`;
+                pageTitle.innerHTML = `<span class="w-2.5 h-7 bg-[#8a5cff] rounded-full inline-block"></span> 👥 خدمات گپ`;
                 pageSubtitle.innerText = "مدیریت، ارتقا و خدمات گروه‌ها";
                 container.className = "grid grid-cols-2 gap-4 sm:gap-6 animate-fade-in";
             } else if (tab === 'channel') {
-                pageTitle.innerHTML = `<span class="w-2.5 h-7 bg-[#38bdf8] rounded-full inline-block"></span> 📢 خدمات چنل`;
+                pageTitle.innerHTML = `<span class="w-2.5 h-7 bg-[#2ee6c5] rounded-full inline-block"></span> 📢 خدمات چنل`;
                 pageSubtitle.innerText = "اشتراک‌ها، تبلیغات و خدمات کانال‌ها";
                 container.className = "grid grid-cols-2 gap-4 sm:gap-6 animate-fade-in";
             }
