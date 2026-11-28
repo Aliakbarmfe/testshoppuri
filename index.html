@@ -54,6 +54,73 @@
                 background-attachment: scroll;
             }
         }
+
+        /* پس‌زمینه شناور و عناصر متحرک */
+        .ambient-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .floating-orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(55px);
+            opacity: 0.24;
+            animation: floatDrift 12s ease-in-out infinite alternate;
+        }
+        .orb-1 {
+            width: 280px;
+            height: 280px;
+            top: 8%;
+            right: 8%;
+            background: #38bdf8;
+        }
+        .orb-2 {
+            width: 320px;
+            height: 320px;
+            bottom: 10%;
+            left: 10%;
+            background: #3b82f6;
+            animation-delay: -4s;
+        }
+        .orb-3 {
+            width: 220px;
+            height: 220px;
+            top: 52%;
+            right: 45%;
+            background: #10b981;
+            opacity: 0.14;
+            animation-delay: -7s;
+        }
+        .floating-glyph {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.14;
+            animation: floatGlyph 9s ease-in-out infinite;
+            user-select: none;
+        }
+        .glyph-1 { top: 18%; left: 16%; animation-delay: 0s; }
+        .glyph-2 { top: 68%; right: 14%; animation-delay: -2.5s; }
+        .glyph-3 { bottom: 18%; left: 26%; animation-delay: -5s; }
+        .glyph-4 { top: 34%; right: 24%; animation-delay: -7s; }
+
+        @keyframes floatDrift {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-18px, 22px) scale(1.06); }
+            100% { transform: translate(16px, -16px) scale(0.96); }
+        }
+        @keyframes floatGlyph {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-16px) rotate(6deg); }
+        }
+
+        .content-layer {
+            position: relative;
+            z-index: 1;
+        }
+
         .neon-border {
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
             transform: translateZ(0);
@@ -66,12 +133,12 @@
             background: rgba(15, 23, 42, 0.72);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.15);
             transform: translateZ(0);
         }
         .surface-panel {
             background: #1e293b;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
         }
         .surface-inset {
@@ -117,8 +184,19 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-sky-500 selection:text-slate-950 relative">
 
+    <!-- FLOATING AMBIENT BACKGROUND -->
+    <div class="ambient-layer" aria-hidden="true">
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="floating-orb orb-3"></div>
+        <div class="floating-glyph glyph-1">📢</div>
+        <div class="floating-glyph glyph-2">👥</div>
+        <div class="floating-glyph glyph-3">🛒</div>
+        <div class="floating-glyph glyph-4">✨</div>
+    </div>
+
     <!-- FLOATING SUPPORT BUTTON -->
-    <button onclick="goToSupportPage()" class="fixed bottom-6 right-6 z-50 bg-[#0f172a] hover:bg-[#1e293b] text-[#f8fafc] font-bold px-5 py-3.5 rounded-[16px] shadow-[0_10px_25px_rgba(0,0,0,0.45)] flex items-center gap-2.5 transition-all duration-200 active:scale-95 border border-white/15">
+    <button onclick="goToSupportPage()" class="fixed bottom-6 right-6 z-50 bg-[#0f172a]/90 hover:bg-[#1e293b] text-[#f8fafc] font-bold px-5 py-3.5 rounded-[18px] shadow-[0_10px_25px_rgba(0,0,0,0.45)] flex items-center gap-2.5 transition-all duration-200 active:scale-95 border border-white/15 backdrop-blur-md">
         <span class="text-lg">🎧</span>
         <span class="text-sm text-[#38bdf8]">پشتیبانی</span>
     </button>
@@ -137,10 +215,10 @@
     </div>
 
     <!-- HEADER NAVIGATION -->
-    <header class="sticky top-0 z-40 bg-[#0f172a]/95 backdrop-blur-md border-b border-white/10 px-4 py-3 shadow-xl">
+    <header class="content-layer sticky top-0 z-40 bg-[#0f172a]/90 backdrop-blur-md border-b border-white/10 px-4 py-3 shadow-xl">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <button onclick="handleProfileHeaderClick()" class="flex items-center gap-2 bg-white/[0.08] hover:bg-white/[0.14] text-[#f8fafc] border border-white/15 px-3.5 py-2 rounded-[12px] transition duration-200 active:scale-95 group">
+                <button onclick="handleProfileHeaderClick()" class="flex items-center gap-2 bg-white/[0.08] hover:bg-white/[0.14] text-[#f8fafc] border border-white/15 px-3.5 py-2 rounded-[14px] transition duration-200 active:scale-95 group">
                     <div class="w-7 h-7 rounded-[8px] bg-[#38bdf8]/15 text-[#38bdf8] flex items-center justify-center text-sm">
                         👤
                     </div>
@@ -154,23 +232,27 @@
             </div>
         </div>
 
+        <!-- TABS WITH TOP ICONS (HOME, GAP, CHANNEL ONLY) -->
         <div class="max-w-7xl mx-auto mt-3 pt-2.5 border-t border-white/10">
-            <nav class="flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto no-scrollbar pb-1">
-                <button onclick="setActiveTab('home')" id="tab-home" class="tab-btn px-4 py-2 rounded-[12px] text-sm font-bold whitespace-nowrap transition active:scale-95 bg-[#3b82f6] text-white shadow-[0_6px_16px_rgba(59,130,246,0.35)]">
-                    🏠 صفحه اصلی
+            <nav class="grid grid-cols-3 gap-2.5 max-w-xl mx-auto pb-1">
+                <button onclick="setActiveTab('home')" id="tab-home" class="tab-btn px-3 py-2.5 rounded-[16px] text-xs sm:text-sm font-bold whitespace-nowrap transition active:scale-95 flex flex-col items-center justify-center gap-1 bg-[#3b82f6] text-white shadow-[0_8px_20px_rgba(59,130,246,0.35)] border border-white/15">
+                    <span class="text-lg leading-none">🏠</span>
+                    <span>صفحه اصلی</span>
                 </button>
-                <button onclick="setActiveTab('gap')" id="tab-gap" class="tab-btn px-4 py-2 rounded-[12px] text-sm font-bold whitespace-nowrap transition active:scale-95 bg-white/[0.08] text-slate-200 border border-white/15 hover:bg-white/[0.14]">
-                    👥 گپ
+                <button onclick="setActiveTab('gap')" id="tab-gap" class="tab-btn px-3 py-2.5 rounded-[16px] text-xs sm:text-sm font-bold whitespace-nowrap transition active:scale-95 flex flex-col items-center justify-center gap-1 bg-white/[0.08] text-slate-200 border border-white/15 hover:bg-white/[0.14]">
+                    <span class="text-lg leading-none">👥</span>
+                    <span>گپ</span>
                 </button>
-                <button onclick="setActiveTab('channel')" id="tab-channel" class="tab-btn px-4 py-2 rounded-[12px] text-sm font-bold whitespace-nowrap transition active:scale-95 bg-white/[0.08] text-slate-200 border border-white/15 hover:bg-white/[0.14]">
-                    📢 چنل
+                <button onclick="setActiveTab('channel')" id="tab-channel" class="tab-btn px-3 py-2.5 rounded-[16px] text-xs sm:text-sm font-bold whitespace-nowrap transition active:scale-95 flex flex-col items-center justify-center gap-1 bg-white/[0.08] text-slate-200 border border-white/15 hover:bg-white/[0.14]">
+                    <span class="text-lg leading-none">📢</span>
+                    <span>چنل</span>
                 </button>
             </nav>
         </div>
     </header>
 
     <!-- MAIN SECTION -->
-    <main class="max-w-7xl mx-auto px-4 py-6 w-full flex-grow">
+    <main class="content-layer max-w-7xl mx-auto px-4 py-6 w-full flex-grow">
         <div class="flex items-center justify-between mb-6">
             <div>
                 <h1 id="page-title" class="text-2xl sm:text-3xl font-bold text-[#38bdf8] flex items-center gap-2.5">
@@ -180,7 +262,7 @@
                 <p id="page-subtitle" class="text-xs sm:text-sm text-[#94a3b8] mt-1">تخفیف‌های داغ و محدود تمامی بخش‌ها</p>
             </div>
             
-            <button onclick="toggleCartModal()" class="relative bg-[#10b981] hover:bg-[#059669] text-white font-bold px-4 py-2.5 rounded-[12px] shadow-[0_6px_16px_rgba(16,185,129,0.35)] flex items-center gap-2 transition active:scale-95">
+            <button onclick="toggleCartModal()" class="relative bg-[#10b981] hover:bg-[#059669] text-white font-bold px-4 py-2.5 rounded-[14px] shadow-[0_6px_16px_rgba(16,185,129,0.35)] flex items-center gap-2 transition active:scale-95">
                 <span>🛒</span>
                 <span class="hidden sm:inline text-sm">سبد خرید</span>
                 <span id="cart-count" class="bg-[#0f172a] text-[#f8fafc] text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
@@ -191,7 +273,7 @@
     </main>
 
     <!-- FOOTER SECTION -->
-    <footer class="bg-[#0f172a] border-t border-white/10 mt-12 py-8 px-4">
+    <footer class="content-layer bg-[#0f172a]/90 backdrop-blur-md border-t border-white/10 mt-12 py-8 px-4">
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
             <div class="surface-inset p-5 rounded-[16px] space-y-2.5">
                 <h3 class="text-base font-bold text-[#38bdf8] flex items-center gap-2">
@@ -723,7 +805,7 @@
 
         function updateBackground(tab) {
             const bgImage = tabBackgrounds[tab] || tabBackgrounds['home'];
-            document.body.style.backgroundImage = `linear-gradient(135deg, rgba(15, 23, 42, 0.86) 0%, rgba(30, 41, 59, 0.86) 100%), url('${bgImage}')`;
+            document.body.style.backgroundImage = `linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 41, 59, 0.88) 100%), url('${bgImage}')`;
         }
 
         function renderProducts() {
@@ -765,7 +847,7 @@
             productKeys.forEach(key => {
                 const product = productsObj[key];
                 const card = document.createElement('div');
-                card.className = "glass-card rounded-[16px] overflow-hidden transition-all duration-200 flex flex-col justify-between neon-border cursor-pointer";
+                card.className = "glass-card rounded-[20px] overflow-hidden transition-all duration-200 flex flex-col justify-between neon-border cursor-pointer";
                 card.onclick = () => openProductDetails(product);
 
                 let priceHTML = '';
@@ -909,11 +991,11 @@
             currentTab = tab;
             updateBackground(tab);
             document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.className = "tab-btn px-4 py-2 rounded-[12px] text-sm font-bold whitespace-nowrap transition active:scale-95 bg-white/[0.08] text-slate-200 border border-white/15 hover:bg-white/[0.14]";
+                btn.className = "tab-btn px-3 py-2.5 rounded-[16px] text-xs sm:text-sm font-bold whitespace-nowrap transition active:scale-95 flex flex-col items-center justify-center gap-1 bg-white/[0.08] text-slate-200 border border-white/15 hover:bg-white/[0.14]";
             });
             const activeBtn = document.getElementById(`tab-${tab}`);
             if (activeBtn) {
-                activeBtn.className = "tab-btn px-4 py-2 rounded-[12px] text-sm font-bold whitespace-nowrap transition active:scale-95 bg-[#3b82f6] text-white shadow-[0_6px_16px_rgba(59,130,246,0.35)]";
+                activeBtn.className = "tab-btn px-3 py-2.5 rounded-[16px] text-xs sm:text-sm font-bold whitespace-nowrap transition active:scale-95 flex flex-col items-center justify-center gap-1 bg-[#3b82f6] text-white shadow-[0_8px_20px_rgba(59,130,246,0.35)] border border-white/15";
             }
 
             const pageTitle = document.getElementById('page-title');
@@ -925,11 +1007,11 @@
                 pageSubtitle.innerText = "تخفیف‌های داغ و محدود تمامی بخش‌ها";
                 container.className = "grid grid-cols-1 gap-4 sm:gap-6 animate-fade-in";
             } else if (tab === 'gap') {
-                pageTitle.innerHTML = `<span class="w-2.5 h-7 bg-[#38bdf8] rounded-full inline-block"></span> خدمات گپ`;
+                pageTitle.innerHTML = `<span class="w-2.5 h-7 bg-[#38bdf8] rounded-full inline-block"></span> 👥 خدمات گپ`;
                 pageSubtitle.innerText = "مدیریت، ارتقا و خدمات گروه‌ها";
                 container.className = "grid grid-cols-2 gap-4 sm:gap-6 animate-fade-in";
             } else if (tab === 'channel') {
-                pageTitle.innerHTML = `<span class="w-2.5 h-7 bg-[#38bdf8] rounded-full inline-block"></span> خدمات چنل`;
+                pageTitle.innerHTML = `<span class="w-2.5 h-7 bg-[#38bdf8] rounded-full inline-block"></span> 📢 خدمات چنل`;
                 pageSubtitle.innerText = "اشتراک‌ها، تبلیغات و خدمات کانال‌ها";
                 container.className = "grid grid-cols-2 gap-4 sm:gap-6 animate-fade-in";
             }
