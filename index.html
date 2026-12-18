@@ -298,7 +298,7 @@
                     <input type="number" id="service-qty-input" min="1" step="1" value="1000" dir="ltr" class="w-full bg-[#061322]/90 border border-sky-400/25 focus:border-[#10b981] text-white text-sm rounded-[10px] px-3.5 py-2.5 outline-none transition">
                 </div>
                 <div class="surface-inset p-3 rounded-[12px] flex justify-between items-center text-xs sm:text-sm">
-                    <span class="text-[#8fb3c9]">قیمت واحد:</span>
+                    <span class="text-[#8fb3c9]">قیمت هر ۱۰۰۰ عدد:</span>
                     <span id="service-qty-unit-price" class="text-sky-100 font-bold">۰ تومان</span>
                 </div>
                 <div class="surface-inset p-3 rounded-[12px] flex justify-between items-center text-xs sm:text-sm">
@@ -401,6 +401,12 @@
             return Number.isFinite(num) && num > 0 ? num : 0;
         }
 
+        function calculateServicePrice(pricePerThousand, qty) {
+            const validQty = parsePositiveQty(qty);
+            if (!validQty || !pricePerThousand) return 0;
+            return Math.round((pricePerThousand * validQty) / 1000);
+        }
+
         function goToSupportPage() {
             if (!currentUser) {
                 openAuthChoiceModal("برای استفاده از پشتیبانی، باید ابتدا وارد حساب کاربری خود شوید یا ثبت‌نام کنید.");
@@ -421,10 +427,10 @@
             }
             const preparedOrder = cart.map(item => {
                 const isService = Boolean(item.isService || isServiceProduct(item));
-                const qty = isService ? parsePositiveQty(item.quantity || 1) : 1;
+                const qty = isService ? parsePositiveQty(item.quantity || 1000) : 1;
                 const unitPrice = getProductRawPrice(item);
                 const totalPrice = isService
-                    ? (typeof item.customTotalPrice === 'number' ? item.customTotalPrice : unitPrice * qty)
+                    ? (typeof item.customTotalPrice === 'number' ? item.customTotalPrice : calculateServicePrice(unitPrice, qty))
                     : unitPrice;
                 return {
                     ...item,
@@ -687,14 +693,16 @@
             const totalEl = document.getElementById('service-qty-total-price');
             const confirmBtn = document.getElementById('service-qty-confirm-btn');
 
-            const unitPrice = getProductRawPrice(product);
+            const unitPrice = (typeof product.unitPrice === 'number' && product.unitPrice > 0)
+                ? product.unitPrice
+                : getProductRawPrice(product);
             nameEl.innerText = product.name || 'محصول خدمات مجازی';
             unitEl.innerText = `${formatPrice(unitPrice)} تومان`;
             inputEl.value = '1000';
 
             const updateCalc = () => {
                 const qty = parsePositiveQty(inputEl.value);
-                const total = qty * unitPrice;
+                const total = calculateServicePrice(unitPrice, qty);
                 totalEl.innerText = `${formatPrice(total)} تومان`;
             };
 
@@ -702,7 +710,7 @@
             updateCalc();
 
             pendingServiceCallback = (qty) => {
-                const totalPrice = qty * unitPrice;
+                const totalPrice = calculateServicePrice(unitPrice, qty);
                 const itemWithQty = {
                     ...product,
                     isService: true,
@@ -904,6 +912,12 @@
                             <span class="text-lg sm:text-xl font-bold text-[#10b981]">${formatPrice(product.priceDiscount)} تومان</span>
                         </div>
                     `;
+                } else if (currentTab === 'services') {
+                    priceHTML = `
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm sm:text-base font-bold text-[#10b981]">${formatPrice(product.priceSingle)} تومان <span class="text-[11px] text-[#8fb3c9] font-normal">/ هر ۱۰۰۰ تا</span></span>
+                        </div>
+                    `;
                 } else {
                     priceHTML = `
                         <div class="flex items-center gap-2">
@@ -965,6 +979,10 @@
                         <span class="text-xl font-bold text-[#10b981]">${formatPrice(product.priceDiscount)} تومان</span>
                     </div>
                 `;
+            } else if (currentTab === 'services') {
+                priceDisplayHTML = `
+                    <span class="text-lg font-bold text-[#10b981]">${formatPrice(product.priceSingle)} تومان <span class="text-xs text-[#8fb3c9] font-normal">/ هر ۱۰۰۰ تا</span></span>
+                `;
             } else {
                 priceDisplayHTML = `
                     <span class="text-lg font-bold text-[#10b981]">${formatPrice(product.priceSingle)} تومان</span>
@@ -974,13 +992,13 @@
             const serviceCalculatorHTML = showServiceCalc ? `
                 <div class="surface-inset p-4 rounded-[12px] space-y-3 border border-[#10b981]/30">
                     <div class="flex items-center justify-between">
-                        <label for="modal-service-qty" class="text-xs sm:text-sm font-bold text-[#10b981]">تعداد مورد نظر (مثلاً ۱۰۰۰)</label>
-                        <span class="text-[11px] text-[#8fb3c9]">قیمت واحد: ${formatPrice(unitPrice)} تومان</span>
+                        <label for="modal-service-qty" class="text-xs sm:text-sm font-bold text-[#10b981]">تعداد مورد نظر (مثلاً ۱۰۰۰ یا ۵۰۰)</label>
+                        <span class="text-[11px] text-[#8fb3c9]">هر ۱۰۰۰ تا: ${formatPrice(unitPrice)} تومان</span>
                     </div>
                     <input type="number" id="modal-service-qty" min="1" step="1" value="1000" dir="ltr" class="w-full bg-[#061322]/90 border border-sky-400/25 focus:border-[#10b981] text-white text-sm rounded-[10px] px-3.5 py-2.5 outline-none transition">
                     <div class="flex justify-between items-center text-xs sm:text-sm pt-1 border-t border-sky-400/10">
                         <span class="text-sky-100 font-semibold">مبلغ محاسبه‌شده:</span>
-                        <span id="modal-service-total" class="text-base font-bold text-[#10b981]">${formatPrice(unitPrice * 1000)} تومان</span>
+                        <span id="modal-service-total" class="text-base font-bold text-[#10b981]">${formatPrice(calculateServicePrice(unitPrice, 1000))} تومان</span>
                     </div>
                 </div>
             ` : '';
@@ -1032,7 +1050,7 @@
                 const totalLabel = document.getElementById('modal-service-total');
                 qtyInput.oninput = () => {
                     const q = parsePositiveQty(qtyInput.value);
-                    totalLabel.innerText = `${formatPrice(q * unitPrice)} تومان`;
+                    totalLabel.innerText = `${formatPrice(calculateServicePrice(unitPrice, q))} تومان`;
                 };
             }
 
@@ -1044,7 +1062,7 @@
                     showNotificationToast("لطفاً یک تعداد معتبر وارد کنید.");
                     return null;
                 }
-                const totalPrice = qty * unitPrice;
+                const totalPrice = calculateServicePrice(unitPrice, qty);
                 return {
                     ...product,
                     isService: true,
