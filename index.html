@@ -284,6 +284,39 @@
         </div>
     </div>
 
+    <!-- SERVICE QUANTITY MODAL -->
+    <div id="service-qty-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-[5px] hidden flex items-center justify-center p-4">
+        <div class="surface-panel modal-pop w-full max-w-sm rounded-[24px] p-6 relative">
+            <button onclick="closeServiceQtyModal()" class="absolute top-4 left-4 bg-[#0ea5e9] hover:bg-[#0284c7] text-white text-sm font-bold w-9 h-9 rounded-[12px] flex items-center justify-center transition active:scale-95">
+                ✕
+            </button>
+            <h3 class="text-lg font-bold text-[#10b981] mb-1">تعیین تعداد خدمات مجازی</h3>
+            <p id="service-qty-product-name" class="text-xs text-[#8fb3c9] mb-4"></p>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-sky-100 mb-1.5">تعداد مورد نظر (مثلاً ۱۰۰۰)</label>
+                    <input type="number" id="service-qty-input" min="1" step="1" value="1000" dir="ltr" class="w-full bg-[#061322]/90 border border-sky-400/25 focus:border-[#10b981] text-white text-sm rounded-[10px] px-3.5 py-2.5 outline-none transition">
+                </div>
+                <div class="surface-inset p-3 rounded-[12px] flex justify-between items-center text-xs sm:text-sm">
+                    <span class="text-[#8fb3c9]">قیمت واحد:</span>
+                    <span id="service-qty-unit-price" class="text-sky-100 font-bold">۰ تومان</span>
+                </div>
+                <div class="surface-inset p-3 rounded-[12px] flex justify-between items-center text-xs sm:text-sm">
+                    <span class="text-[#8fb3c9]">قیمت کل این تعداد:</span>
+                    <span id="service-qty-total-price" class="text-[#10b981] font-bold text-base">۰ تومان</span>
+                </div>
+                <div class="pt-2 flex gap-2.5">
+                    <button id="service-qty-confirm-btn" class="flex-1 bg-[#10b981] hover:bg-[#059669] text-[#031c18] font-bold py-2.5 rounded-[12px] text-sm transition active:scale-95">
+                        تایید و افزودن به سبد خرید
+                    </button>
+                    <button type="button" onclick="closeServiceQtyModal()" class="bg-[#1e3a5f] hover:bg-[#162b47] text-white font-bold px-4 py-2.5 rounded-[12px] text-sm transition active:scale-95">
+                        انصراف
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- IMAGE LIGHTBOX / ZOOM MODAL -->
     <div id="image-lightbox-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-[5px] hidden flex flex-col items-center justify-center p-4">
         <button onclick="closeLightbox()" class="absolute top-6 left-6 bg-[#0ea5e9] hover:bg-[#0284c7] text-white text-sm font-bold w-10 h-10 rounded-[12px] flex items-center justify-center z-10 transition active:scale-95">
@@ -342,11 +375,30 @@
         let currentAuthMode = 'login';
         let cart = [];
         let toastTimeout = null;
+        let pendingServiceCallback = null;
 
         // حباب‌های پس‌زمینه
         const bubsContainer = document.getElementById('bubs');
         if (bubsContainer) {
             bubsContainer.innerHTML = Array.from({length: 9}, (_, i) => `<i class="bub" style="--s:${20+Math.random()*32}px;--x:${Math.random()*95}%;--c:${['#38bdf8','#10b981','#0284c7','#34d399'][i%4]};--d:${16+Math.random()*18}s;--l:${-Math.random()*30}s"></i>`).join('');
+        }
+
+        function isServiceProduct(product) {
+            const name = ((product && product.name) || '').toLowerCase();
+            return ['سین', 'ممبر', 'عضو', 'بازدید', 'فالوور', 'لایک', 'کامنت'].some(word => name.includes(word));
+        }
+
+        function isServicesContext(product) {
+            return currentTab === 'services' || isServiceProduct(product);
+        }
+
+        function parsePositiveQty(val) {
+            const normalized = String(val ?? '')
+                .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+                .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+                .replace(/[^0-9]/g, '');
+            const num = parseInt(normalized, 10);
+            return Number.isFinite(num) && num > 0 ? num : 0;
         }
 
         function goToSupportPage() {
@@ -367,7 +419,25 @@
                 showNotificationToast("سبد خرید شما خالی است!");
                 return;
             }
-            localStorage.setItem('pending_order', JSON.stringify(cart));
+            const preparedOrder = cart.map(item => {
+                const isService = Boolean(item.isService || isServiceProduct(item));
+                const qty = isService ? parsePositiveQty(item.quantity || 1) : 1;
+                const unitPrice = getProductRawPrice(item);
+                const totalPrice = isService
+                    ? (typeof item.customTotalPrice === 'number' ? item.customTotalPrice : unitPrice * qty)
+                    : unitPrice;
+                return {
+                    ...item,
+                    isService,
+                    quantity: qty,
+                    unitPrice,
+                    totalPrice,
+                    orderSummary: isService
+                        ? `${item.name || 'محصول'} - تعداد: ${qty} - قیمت: ${totalPrice} تومان`
+                        : `${item.name || 'محصول'} - قیمت: ${totalPrice} تومان`
+                };
+            });
+            localStorage.setItem('pending_order', JSON.stringify(preparedOrder));
             window.location.href = "posht.html";
         }
 
@@ -609,16 +679,95 @@
             } catch (err) {}
         }
 
-        function addToCart(product) {
+        function openServiceQuantityModal(product, onConfirm) {
+            const modal = document.getElementById('service-qty-modal');
+            const nameEl = document.getElementById('service-qty-product-name');
+            const inputEl = document.getElementById('service-qty-input');
+            const unitEl = document.getElementById('service-qty-unit-price');
+            const totalEl = document.getElementById('service-qty-total-price');
+            const confirmBtn = document.getElementById('service-qty-confirm-btn');
+
+            const unitPrice = getProductRawPrice(product);
+            nameEl.innerText = product.name || 'محصول خدمات مجازی';
+            unitEl.innerText = `${formatPrice(unitPrice)} تومان`;
+            inputEl.value = '1000';
+
+            const updateCalc = () => {
+                const qty = parsePositiveQty(inputEl.value);
+                const total = qty * unitPrice;
+                totalEl.innerText = `${formatPrice(total)} تومان`;
+            };
+
+            inputEl.oninput = updateCalc;
+            updateCalc();
+
+            pendingServiceCallback = (qty) => {
+                const totalPrice = qty * unitPrice;
+                const itemWithQty = {
+                    ...product,
+                    isService: true,
+                    quantity: qty,
+                    unitPrice: unitPrice,
+                    customTotalPrice: totalPrice,
+                    priceSingle: String(totalPrice),
+                    priceDiscount: String(totalPrice)
+                };
+                if (typeof onConfirm === 'function') {
+                    onConfirm(itemWithQty);
+                }
+            };
+
+            confirmBtn.onclick = () => {
+                const qty = parsePositiveQty(inputEl.value);
+                if (!qty) {
+                    showNotificationToast("لطفاً یک تعداد معتبر وارد کنید.");
+                    return;
+                }
+                const cb = pendingServiceCallback;
+                closeServiceQtyModal();
+                if (cb) cb(qty);
+            };
+
+            modal.classList.remove('hidden');
+            inputEl.focus();
+            inputEl.select();
+        }
+
+        function closeServiceQtyModal() {
+            document.getElementById('service-qty-modal').classList.add('hidden');
+            pendingServiceCallback = null;
+        }
+
+        function addToCart(product, options = {}) {
             requireAuthAction(() => {
+                if (isServicesContext(product) && !options.skipServicePrompt) {
+                    openServiceQuantityModal(product, (itemWithQty) => {
+                        cart.push(itemWithQty);
+                        updateCartUI();
+                        syncCartWithFirebase();
+                        showNotificationToast(`محصول "${itemWithQty.name || ''}" (${itemWithQty.quantity} عدد) به سبد خرید اضافه شد!`);
+                        if (typeof options.afterAdd === 'function') {
+                            options.afterAdd(itemWithQty);
+                        }
+                    });
+                    return;
+                }
+
                 cart.push(product);
                 updateCartUI();
                 syncCartWithFirebase();
-                showNotificationToast(`محصول "${product.name || ''}" به سبد خرید اضافه شد!`);
+                const qtyLabel = product.isService && product.quantity ? ` (${product.quantity} عدد)` : '';
+                showNotificationToast(`محصول "${product.name || ''}"${qtyLabel} به سبد خرید اضافه شد!`);
+                if (typeof options.afterAdd === 'function') {
+                    options.afterAdd(product);
+                }
             });
         }
 
         function getProductRawPrice(item) {
+            if (item && typeof item.customTotalPrice === 'number') {
+                return item.customTotalPrice;
+            }
             let pStr = item.priceDiscount || item.priceSingle || item.priceMain || '0';
             let numStr = pStr.toString().replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[^0-9]/g, '');
             return parseInt(numStr, 10) || 0;
@@ -642,12 +791,15 @@
                 itemDiv.className = "surface-inset p-3 rounded-[12px] flex items-center justify-between gap-3";
                 const rawPrice = getProductRawPrice(item);
                 totalPrice += rawPrice;
+                const showQty = Boolean(item.isService || isServiceProduct(item) || item.quantity);
+                const qtyValue = item.quantity || 1;
 
                 itemDiv.innerHTML = `
                     <div class="flex items-center gap-3">
                         <img src="${item.mainImg || ''}" class="w-12 h-12 object-cover rounded-[10px]" onerror="this.src='https://placehold.co/100x100/061322/10b981?text=Product'">
                         <div>
                             <h4 class="text-sm font-bold text-[#eefaf8]">${item.name || ''}</h4>
+                            ${showQty ? `<p class="text-[11px] text-[#8fb3c9] font-semibold">تعداد: ${formatPrice(qtyValue)}</p>` : ''}
                             <p class="text-xs text-[#10b981] font-bold">${formatPrice(rawPrice)} تومان</p>
                         </div>
                     </div>
@@ -775,7 +927,7 @@
                         <button onclick="event.stopPropagation(); addToCart(${JSON.stringify(product).replace(/"/g, '&quot;')})" class="flex-1 bg-sky-500/10 hover:bg-sky-500/20 text-[#eefaf8] border border-sky-400/20 font-bold py-2.5 rounded-[12px] text-xs sm:text-sm flex items-center justify-center gap-1 transition active:scale-95">
                             <span>🛒</span> افزودن
                         </button>
-                        <button onclick="event.stopPropagation(); requireAuthAction(() => { addToCart(${JSON.stringify(product).replace(/"/g, '&quot;')}); toggleCartModal(); })" class="flex-1 bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold py-2.5 rounded-[12px] text-xs sm:text-sm flex items-center justify-center gap-1 transition active:scale-95">
+                        <button onclick="event.stopPropagation(); requireAuthAction(() => { const p = ${JSON.stringify(product).replace(/"/g, '&quot;')}; if (currentTab === 'services') { openProductDetails(p); } else { addToCart(p, { skipServicePrompt: true, afterAdd: () => toggleCartModal() }); } })" class="flex-1 bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold py-2.5 rounded-[12px] text-xs sm:text-sm flex items-center justify-center gap-1 transition active:scale-95">
                             ثبت سفارش
                         </button>
                     </div>
@@ -786,6 +938,9 @@
 
         function openProductDetails(product) {
             const modalContent = document.getElementById('modal-content');
+            const showServiceCalc = currentTab === 'services';
+            const unitPrice = getProductRawPrice(product);
+
             let extraImagesHTML = '';
             if (product.extraImgs) {
                 const imgsArray = Array.isArray(product.extraImgs) ? product.extraImgs : Object.values(product.extraImgs);
@@ -816,6 +971,20 @@
                 `;
             }
 
+            const serviceCalculatorHTML = showServiceCalc ? `
+                <div class="surface-inset p-4 rounded-[12px] space-y-3 border border-[#10b981]/30">
+                    <div class="flex items-center justify-between">
+                        <label for="modal-service-qty" class="text-xs sm:text-sm font-bold text-[#10b981]">تعداد مورد نظر (مثلاً ۱۰۰۰)</label>
+                        <span class="text-[11px] text-[#8fb3c9]">قیمت واحد: ${formatPrice(unitPrice)} تومان</span>
+                    </div>
+                    <input type="number" id="modal-service-qty" min="1" step="1" value="1000" dir="ltr" class="w-full bg-[#061322]/90 border border-sky-400/25 focus:border-[#10b981] text-white text-sm rounded-[10px] px-3.5 py-2.5 outline-none transition">
+                    <div class="flex justify-between items-center text-xs sm:text-sm pt-1 border-t border-sky-400/10">
+                        <span class="text-sky-100 font-semibold">مبلغ محاسبه‌شده:</span>
+                        <span id="modal-service-total" class="text-base font-bold text-[#10b981]">${formatPrice(unitPrice * 1000)} تومان</span>
+                    </div>
+                </div>
+            ` : '';
+
             modalContent.innerHTML = `
                 <div class="space-y-4">
                     <div class="relative h-56 rounded-[16px] overflow-hidden border border-sky-400/15 bg-[#061322] cursor-pointer group" onclick="openLightbox('${product.mainImg || ''}')">
@@ -829,6 +998,7 @@
                         <h2 class="text-xl font-bold text-[#eefaf8] mb-2">${product.name || ''}</h2>
                         ${priceDisplayHTML}
                     </div>
+                    ${serviceCalculatorHTML}
                     ${extraImagesHTML}
                     <div>
                         <label class="block text-xs font-semibold text-sky-100 mb-1">توضیحات</label>
@@ -856,12 +1026,53 @@
             `;
 
             toggleProductModal();
-            document.getElementById('modal-add-btn').onclick = () => addToCart(product);
+
+            if (showServiceCalc) {
+                const qtyInput = document.getElementById('modal-service-qty');
+                const totalLabel = document.getElementById('modal-service-total');
+                qtyInput.oninput = () => {
+                    const q = parsePositiveQty(qtyInput.value);
+                    totalLabel.innerText = `${formatPrice(q * unitPrice)} تومان`;
+                };
+            }
+
+            const buildModalProduct = () => {
+                if (!showServiceCalc) return product;
+                const qtyInput = document.getElementById('modal-service-qty');
+                const qty = parsePositiveQty(qtyInput ? qtyInput.value : 1000);
+                if (!qty) {
+                    showNotificationToast("لطفاً یک تعداد معتبر وارد کنید.");
+                    return null;
+                }
+                const totalPrice = qty * unitPrice;
+                return {
+                    ...product,
+                    isService: true,
+                    quantity: qty,
+                    unitPrice: unitPrice,
+                    customTotalPrice: totalPrice,
+                    priceSingle: String(totalPrice),
+                    priceDiscount: String(totalPrice)
+                };
+            };
+
+            document.getElementById('modal-add-btn').onclick = () => {
+                const item = buildModalProduct();
+                if (!item) return;
+                addToCart(item, { skipServicePrompt: showServiceCalc });
+            };
+
             document.getElementById('modal-order-btn').onclick = () => {
+                const item = buildModalProduct();
+                if (!item) return;
                 requireAuthAction(() => {
-                    addToCart(product);
-                    toggleProductModal();
-                    toggleCartModal();
+                    addToCart(item, {
+                        skipServicePrompt: showServiceCalc,
+                        afterAdd: () => {
+                            toggleProductModal();
+                            toggleCartModal();
+                        }
+                    });
                 });
             };
         }
