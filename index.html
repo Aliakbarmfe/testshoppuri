@@ -105,9 +105,9 @@
         </div>
     </section>
 
-    <!-- TABS WITH TOP ICONS (HOME, GAP, CHANNEL ONLY) -->
+    <!-- TABS WITH TOP ICONS -->
     <div class="content-layer max-w-7xl mx-auto w-full px-4 pt-2">
-        <nav class="grid grid-cols-3 gap-2.5 max-w-xl mx-auto pb-1">
+        <nav class="grid grid-cols-5 gap-2.5 max-w-2xl mx-auto pb-1">
             <button onclick="setActiveTab('home')" id="tab-home" class="tab-btn px-3 py-2.5 rounded-[16px] text-xs sm:text-sm font-bold whitespace-nowrap transition active:scale-95 flex flex-col items-center justify-center gap-1 bg-gradient-to-l from-[#0284c7] to-[#10b981] text-white shadow-[0_8px_20px_rgba(16,185,129,0.35)] border border-sky-300/20">
                 <span class="text-lg leading-none">🏠</span>
                 <span>صفحه اصلی</span>
@@ -119,6 +119,14 @@
             <button onclick="setActiveTab('channel')" id="tab-channel" class="tab-btn px-3 py-2.5 rounded-[16px] text-xs sm:text-sm font-bold whitespace-nowrap transition active:scale-95 flex flex-col items-center justify-center gap-1 bg-sky-500/10 text-sky-100 border border-sky-400/20 hover:bg-sky-500/20">
                 <span class="text-lg leading-none">📢</span>
                 <span>چنل</span>
+            </button>
+            <button onclick="setActiveTab('page')" id="tab-page" class="tab-btn px-3 py-2.5 rounded-[16px] text-xs sm:text-sm font-bold whitespace-nowrap transition active:scale-95 flex flex-col items-center justify-center gap-1 bg-sky-500/10 text-sky-100 border border-sky-400/20 hover:bg-sky-500/20">
+                <span class="text-lg leading-none">📱</span>
+                <span>پیج</span>
+            </button>
+            <button onclick="setActiveTab('services')" id="tab-services" class="tab-btn px-3 py-2.5 rounded-[16px] text-xs sm:text-sm font-bold whitespace-nowrap transition active:scale-95 flex flex-col items-center justify-center gap-1 bg-sky-500/10 text-sky-100 border border-sky-400/20 hover:bg-sky-500/20">
+                <span class="text-lg leading-none">✨</span>
+                <span>خدمات مجازی</span>
             </button>
         </nav>
     </div>
@@ -323,7 +331,9 @@
         const tabBackgrounds = {
             home: 'photos/safhehasli.jpg',
             gap: 'photos/safhehgap.jpg',
-            channel: 'photos/safhehchannel.jpg'
+            channel: 'photos/safhehchannel.jpg',
+            page: 'photos/safhehasli.jpg',
+            services: 'photos/safhehasli.jpg'
         };
 
         let globalData = { products: {}, settings: {} };
@@ -701,10 +711,16 @@
                     const name = (prod.name || '').toLowerCase();
                     const hasGap = name.includes('گپ') || name.includes('گروه');
                     const hasChannel = name.includes('چنل') || name.includes('کانال');
+                    const hasPage = name.includes('پیج');
+                    const hasServices = ['سین', 'ممبر', 'عضو', 'بازدید', 'فالوور', 'لایک', 'کامنت'].some(word => name.includes(word));
 
                     if (currentTab === 'gap' && hasGap) {
                         productsObj[key] = prod;
                     } else if (currentTab === 'channel' && hasChannel) {
+                        productsObj[key] = prod;
+                    } else if (currentTab === 'page' && hasPage) {
+                        productsObj[key] = prod;
+                    } else if (currentTab === 'services' && hasServices) {
                         productsObj[key] = prod;
                     }
                 });
@@ -892,6 +908,14 @@
                 pageTitle.innerHTML = `<span class="w-2.5 h-7 bg-[#10b981] rounded-full inline-block"></span> 📢 خدمات چنل`;
                 pageSubtitle.innerText = "اشتراک‌ها، تبلیغات و خدمات کانال‌ها";
                 container.className = "grid grid-cols-2 gap-4 sm:gap-6 animate-fade-in";
+            } else if (tab === 'page') {
+                pageTitle.innerHTML = `<span class="w-2.5 h-7 bg-[#0284c7] rounded-full inline-block"></span> 📱 پیج`;
+                pageSubtitle.innerText = "خرید و فروش پیج‌های شبکه‌های اجتماعی";
+                container.className = "grid grid-cols-2 gap-4 sm:gap-6 animate-fade-in";
+            } else if (tab === 'services') {
+                pageTitle.innerHTML = `<span class="w-2.5 h-7 bg-[#10b981] rounded-full inline-block"></span> ✨ خدمات مجازی`;
+                pageSubtitle.innerText = "سین، ممبر، عضو، بازدید، فالوور، لایک و کامنت";
+                container.className = "grid grid-cols-2 gap-4 sm:gap-6 animate-fade-in";
             }
             renderProducts();
         }
@@ -916,4 +940,3 @@
     </script>
 </body>
 </html>
- 
