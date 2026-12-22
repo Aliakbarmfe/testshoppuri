@@ -15,7 +15,7 @@
         <h2 data-x="boxTitle" class="text-base font-bold text-[#38bdf8]"></h2>
         <p data-x="line1" class="text-[11px] text-[#8fb3c9] mt-1"></p>
         <p data-x="line2" class="text-[11px] text-[#8fb3c9] mt-0.5"></p>
-        <button type="button" id="x-more" class="${primary} text-[11px] px-4 py-1.5 mt-2">مشاهده</button>
+        <button type="button" id="x-more" data-x="viewButton" class="${primary} text-[11px] px-4 py-1.5 mt-2"></button>
       </div>
     </div>`);
 
@@ -30,7 +30,7 @@
       <div class="text-4xl mb-2 animate-pulse" style="filter:drop-shadow(0 0 10px #38bdf8)">💎✨</div>
       <h4 data-x="footerTitle" class="font-bold text-[#eefaf8] text-lg"></h4>
       <p data-x="footerText" class="text-xs text-[#8fb3c9] mt-1 mb-4"></p>
-      <a id="x-link" target="_blank" rel="noopener" class="block w-full bg-gradient-to-l from-[#0284c7] to-[#10b981] text-white text-base font-bold py-4 rounded-[14px] transition active:scale-95">ورود به پلتفرم جدید</a>
+      <a data-x="footerButton" data-link target="_blank" rel="noopener" class="block w-full bg-gradient-to-l from-[#0284c7] to-[#10b981] text-white text-base font-bold py-4 rounded-[14px] transition active:scale-95"></a>
     </div>`);
 
   document.body.insertAdjacentHTML('beforeend',
@@ -40,6 +40,7 @@
         <p data-x="line1" class="text-sm text-sky-100"></p>
         <p data-x="line2" class="text-sm text-sky-100 mt-1"></p>
         <p data-x="details" class="text-sm text-[#8fb3c9] leading-7 mt-4 whitespace-pre-line"></p>
+        <a data-x="footerButton" data-link target="_blank" rel="noopener" class="block w-full bg-gradient-to-l from-[#0284c7] to-[#10b981] text-white text-base font-bold py-4 rounded-[14px] mt-5 transition active:scale-95"></a>
       </div>`) +
     modal('x-admin', `
       <h3 class="text-lg font-bold text-[#10b981] mb-4 pr-1">ویرایش اطلاعات</h3>
@@ -50,20 +51,21 @@
       </form>
       <form id="x-edit" class="space-y-3 hidden">
         <p class="font-bold text-sm text-[#38bdf8]">باکس زیر نام کاربری</p>
-        ${field('boxTitle', 'عنوان')}${field('line1', 'خط اول')}${field('line2', 'خط دوم')}${field('details', 'توضیحات اضافی', 7)}
+        ${field('boxTitle', 'عنوان')}${field('line1', 'خط اول')}${field('line2', 'خط دوم')}${field('details', 'توضیحات اضافی', 7)}${field('viewButton', 'اسم دکمه مشاهده')}
         <p class="font-bold text-sm text-[#38bdf8] pt-2">باکس پلتفرم جدید</p>
-        ${field('footerTitle', 'عنوان')}${field('footerText', 'متن زیر عنوان')}${field('footerLink', 'لینک دکمه')}
+        ${field('footerTitle', 'عنوان')}${field('footerText', 'متن زیر عنوان')}${field('footerButton', 'اسم دکمه ورود')}${field('footerLink', 'لینک دکمه')}
         <p class="font-bold text-sm text-[#38bdf8] pt-2">رمز عبور</p>
         ${field('newPassword', 'رمز جدید (خالی = بدون تغییر)')}
         <button class="${primary} w-full py-3 text-sm">ذخیره تغییرات</button>
       </form>`));
 
-  const keys = ['boxTitle', 'line1', 'line2', 'details', 'footerTitle', 'footerText', 'footerLink'];
+  const keys = ['boxTitle', 'line1', 'line2', 'details', 'footerTitle', 'footerText', 'footerLink', 'footerButton', 'viewButton'];
   let password = '';
 
   function render(c) {
     document.querySelectorAll('[data-x]').forEach(el => el.textContent = c[el.dataset.x] || '');
-    $('x-link').href = /^https?:\/\//i.test(c.footerLink) ? c.footerLink : 'https://fizon.vercel.app';
+    const url = /^https?:\/\//i.test(c.footerLink) ? c.footerLink : 'https://fizon.vercel.app';
+    document.querySelectorAll('[data-link]').forEach(a => a.href = url);
   }
 
   async function api(body) {
@@ -79,7 +81,8 @@
 
   // تا رسیدن اطلاعات از دیتابیس، متن پیش‌فرض نمایش داده می‌شود
   render({ boxTitle: 'پلتفرم مارشال', line1: 'خرید و فروش واسطه گری و همه چیز', line2: 'مطمئن، سریع و امن',
-    footerTitle: 'پلتفرم جدید ما', footerText: 'پلتفرم جدید ما رو تست کنید', footerLink: 'https://fizon.vercel.app' });
+    footerTitle: 'پلتفرم جدید ما', footerText: 'پلتفرم جدید ما رو تست کنید', footerLink: 'https://fizon.vercel.app',
+    footerButton: 'ورود به پلتفرم جدید', viewButton: 'مشاهده' });
   api().then(render).catch(() => {});
 
   $('x-more').onclick = () => $('x-info').classList.remove('hidden');
@@ -136,3 +139,4 @@
   cta.addEventListener('contextmenu', e => e.preventDefault());
   cta.addEventListener('click', e => { if (held) { e.preventDefault(); held = false; } });
 })();
+ 
