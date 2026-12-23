@@ -27,7 +27,7 @@
   column.append(support);
   column.insertAdjacentHTML('beforeend', `
     <div class="surface-inset p-5 rounded-[16px] text-center">
-      <div class="text-4xl mb-2 animate-pulse" style="filter:drop-shadow(0 0 10px #38bdf8)">💎✨</div>
+<div data-x="footerIcon" class="text-4xl mb-2 animate-pulse" style="filter:drop-shadow(0 0 10px #38bdf8)"></div>
       <h4 data-x="footerTitle" class="font-bold text-[#eefaf8] text-lg"></h4>
       <p data-x="footerText" class="text-xs text-[#8fb3c9] mt-1 mb-4"></p>
       <a data-x="footerButton" data-link target="_blank" rel="noopener" class="block w-full bg-gradient-to-l from-[#0284c7] to-[#10b981] text-white text-base font-bold py-4 rounded-[14px] transition active:scale-95"></a>
@@ -53,13 +53,13 @@
         <p class="font-bold text-sm text-[#38bdf8]">باکس زیر نام کاربری</p>
         ${field('boxTitle', 'عنوان')}${field('line1', 'خط اول')}${field('line2', 'خط دوم')}${field('details', 'توضیحات اضافی', 7)}${field('viewButton', 'اسم دکمه مشاهده')}
         <p class="font-bold text-sm text-[#38bdf8] pt-2">باکس پلتفرم جدید</p>
-        ${field('footerTitle', 'عنوان')}${field('footerText', 'متن زیر عنوان')}${field('footerButton', 'اسم دکمه ورود')}${field('footerLink', 'لینک دکمه')}
+        ${field('footerIcon', 'ایکون (ایموجی)')}${field('footerTitle', 'عنوان')}${field('footerText', 'متن زیر عنوان')}${field('footerButton', 'اسم دکمه ورود')}${field('footerLink', 'لینک دکمه')}
         <p class="font-bold text-sm text-[#38bdf8] pt-2">رمز عبور</p>
         ${field('newPassword', 'رمز جدید (خالی = بدون تغییر)')}
         <button class="${primary} w-full py-3 text-sm">ذخیره تغییرات</button>
       </form>`));
 
-  const keys = ['boxTitle', 'line1', 'line2', 'details', 'footerTitle', 'footerText', 'footerLink', 'footerButton', 'viewButton'];
+  const keys = ['boxTitle', 'line1', 'line2', 'details', 'footerTitle', 'footerText', 'footerLink', 'footerButton', 'viewButton', 'footerIcon'];
   let password = '';
 
   function render(c) {
@@ -82,7 +82,7 @@
   // تا رسیدن اطلاعات از دیتابیس، متن پیش‌فرض نمایش داده می‌شود
   render({ boxTitle: 'پلتفرم مارشال', line1: 'خرید و فروش واسطه گری و همه چیز', line2: 'مطمئن، سریع و امن',
     footerTitle: 'پلتفرم جدید ما', footerText: 'پلتفرم جدید ما رو تست کنید', footerLink: 'https://fizon.vercel.app',
-    footerButton: 'ورود به پلتفرم جدید', viewButton: 'مشاهده' });
+    footerButton: 'ورود به پلتفرم جدید', viewButton: 'مشاهده', footerIcon: '💎✨' });
   api().then(render).catch(() => {});
 
   $('x-more').onclick = () => $('x-info').classList.remove('hidden');
@@ -139,4 +139,3 @@
   cta.addEventListener('contextmenu', e => e.preventDefault());
   cta.addEventListener('click', e => { if (held) { e.preventDefault(); held = false; } });
 })();
- 
