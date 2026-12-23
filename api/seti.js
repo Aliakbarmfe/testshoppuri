@@ -24,7 +24,8 @@ const DEFAULTS = {
   footerText: 'پلتفرم جدید ما رو تست کنید',
   footerLink: 'https://fizon.vercel.app',
   footerButton: 'ورود به پلتفرم جدید',
-  viewButton: 'مشاهده'
+  viewButton: 'مشاهده',
+  footerIcon: '💎✨'
 };
 
 // اگر قوانین دیتابیس قفل است، متغیر FIREBASE_DB_SECRET را تنظیم کنید
