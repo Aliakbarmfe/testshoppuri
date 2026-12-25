@@ -25,8 +25,13 @@ const DEFAULTS = {
   footerLink: 'https://fizon.vercel.app',
   footerButton: 'ورود به پلتفرم جدید',
   viewButton: 'مشاهده',
-  footerIcon: '💎✨'
+  footerIcon: '💎✨',
+  headerBrand: 'پلتفرم مارشال',
+  adPosition: 'right',
+  footerBoxEnabled: true
 };
+
+const AD_POSITIONS = ['right', 'left', 'center', 'full'];
 
 // اگر قوانین دیتابیس قفل است، متغیر FIREBASE_DB_SECRET را تنظیم کنید
 const secret = process.env.FIREBASE_DB_SECRET;
@@ -63,7 +68,13 @@ export default async function handler(req, res) {
     if (action !== 'save') return res.status(400).json({ message: 'درخواست نامعتبر است.' });
 
     for (const key of Object.keys(DEFAULTS)) {
-      if (typeof data[key] === 'string') content[key] = data[key].trim().slice(0, 5000);
+      if (key === 'footerBoxEnabled') {
+        if (typeof data[key] === 'boolean') content[key] = data[key];
+      } else if (key === 'adPosition') {
+        if (AD_POSITIONS.includes(data[key])) content[key] = data[key];
+      } else if (typeof data[key] === 'string') {
+        content[key] = data[key].trim().slice(0, 5000);
+      }
     }
     if (!/^https?:\/\//i.test(content.footerLink)) content.footerLink = 'https://' + content.footerLink;
 
